@@ -85,382 +85,378 @@ textarea{resize:vertical;min-height:90px}
 .bi{background:#1a2a4a;color:#60a5fa}.bw{background:#2a1a0a;color:#fbbf24}
 @media(max-width:768px){#sidebar{width:54px}#sidebar .logo h1,#sidebar .logo p,#sidebar nav a span,#sidebar .sf{display:none}#sidebar nav a{justify-content:center;padding:12px}.stats{grid-template-columns:repeat(2,1fr)}.page{padding:14px}}
 </style>
-  <!-- App ID injetado via Netlify (VITE_META_IG_APP_ID) -->
-  <script>window.__IG_APP_ID__ = "1604795970588035";</script>
+<script>window.__IG_APP_ID__ = "1604795970588035";</script>
 </head>
 <body>
 
 <div id="sidebar">
-  <div class="logo"><h1>InstaMatrix</h1><p>Multi-account manager</p></div>
-  <nav>
-    <a class="active" data-p="overview"><span class="icon">📊</span><span>Visão Geral</span></a>
-    <a data-p="create"><span class="icon">✏️</span><span>Criar Post</span></a>
-    <a data-p="queue"><span class="icon">📋</span><span>Fila de Posts</span></a>
-    <a data-p="accounts"><span class="icon">👥</span><span>Contas</span></a>
-    <a data-p="loop"><span class="icon">🔁</span><span>Loop Automático</span></a>
-    <a data-p="settings"><span class="icon">⚙️</span><span>Configurações</span></a>
-  </nav>
-  <div class="sf">v2.2 · Meta Graph API</div>
+<div class="logo"><h1>InstaMatrix</h1><p>Multi-account manager</p></div>
+<nav>
+<a class="active" data-p="overview"><span class="icon">📊</span><span>Visão Geral</span></a>
+<a data-p="create"><span class="icon">✏️</span><span>Criar Post</span></a>
+<a data-p="queue"><span class="icon">📋</span><span>Fila de Posts</span></a>
+<a data-p="accounts"><span class="icon">👥</span><span>Contas</span></a>
+<a data-p="loop"><span class="icon">🔁</span><span>Loop Automático</span></a>
+<a data-p="settings"><span class="icon">⚙️</span><span>Configurações</span></a>
+</nav>
+<div class="sf">v2.2 · Meta Graph API</div>
 </div>
 
 <div id="main">
 
-  <!-- OVERVIEW -->
-  <div class="page active" id="page-overview">
-    <div class="pt">Visão Geral</div><div class="ps">Resumo da sua operação</div>
-    <div class="stats">
-      <div class="sc"><div class="v" id="s-acc">0</div><div class="l">Contas ativas</div></div>
-      <div class="sc"><div class="v" id="s-q">0</div><div class="l">Posts na fila</div></div>
-      <div class="sc"><div class="v" id="s-today">0</div><div class="l">Publicados hoje</div></div>
-      <div class="sc"><div class="v" id="s-total">0</div><div class="l">Posts totais</div></div>
-    </div>
-    <div class="card"><div class="ct">Contas cadastradas</div><div id="ov-accs"><p style="color:#6b6b8a;font-size:13px">Nenhuma conta ainda.</p></div>
-      <button class="btn bs bsm" style="margin-top:12px" onclick="nav('accounts')">Gerenciar →</button></div>
-    <div class="card"><div class="ct">Últimas publicações</div><div id="ov-queue"></div>
-      <p id="ov-empty" style="color:#6b6b8a;font-size:13px">Nenhum post ainda.</p></div>
-  </div>
+<!-- OVERVIEW -->
+<div class="page active" id="page-overview">
+<div class="pt">Visão Geral</div><div class="ps">Resumo da sua operação</div>
+<div class="stats">
+<div class="sc"><div class="v" id="s-acc">0</div><div class="l">Contas ativas</div></div>
+<div class="sc"><div class="v" id="s-q">0</div><div class="l">Posts na fila</div></div>
+<div class="sc"><div class="v" id="s-today">0</div><div class="l">Publicados hoje</div></div>
+<div class="sc"><div class="v" id="s-total">0</div><div class="l">Posts totais</div></div>
+</div>
+<div class="card"><div class="ct">Contas cadastradas</div><div id="ov-accs"><p style="color:#6b6b8a;font-size:13px">Nenhuma conta ainda.</p></div>
+<button class="btn bs bsm" style="margin-top:12px" onclick="nav('accounts')">Gerenciar →</button></div>
+<div class="card"><div class="ct">Últimas publicações</div><div id="ov-queue"></div>
+<p id="ov-empty" style="color:#6b6b8a;font-size:13px">Nenhum post ainda.</p></div>
+</div>
 
-  <!-- CREATE -->
-  <div class="page" id="page-create">
-    <div class="pt">Criar Post</div><div class="ps">Feed, Story e Reels com polling automático</div>
-    <div class="card">
-      <div class="ct">Tipo</div>
-      <div class="tabs">
-        <button class="tb active" data-t="FEED" onclick="setType(this,'FEED')">📷 Feed</button>
-        <button class="tb" data-t="STORIES" onclick="setType(this,'STORIES')">⚡ Story</button>
-        <button class="tb" data-t="REELS" onclick="setType(this,'REELS')">🎬 Reels</button>
-      </div>
-      <div class="fg">
-        <label class="fl" id="ml">URL pública da imagem (JPG/PNG)</label>
-        <input type="url" id="murl" placeholder="https://..." oninput="prevMedia()">
-        <div id="mhints" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
-          <span class="bdg bi">JPG / PNG</span><span class="bdg bi">URL HTTPS pública</span>
-        </div>
-      </div>
-      <div id="mprev" style="display:none;margin-bottom:14px;text-align:center">
-        <img id="mprev-img" src="" style="display:none;max-height:200px;border-radius:8px;max-width:100%">
-        <video id="mprev-vid" src="" controls style="display:none;max-height:200px;border-radius:8px;max-width:100%"></video>
-      </div>
-      <div class="fg" id="cap-wrap">
-        <label class="fl">Legenda</label>
-        <textarea id="cap" maxlength="2200" oninput="this.nextElementSibling.querySelector('span').textContent=this.value.length" placeholder="Legenda, #hashtags e emojis 😊"></textarea>
-        <div class="cc"><span>0</span> / 2200</div>
-      </div>
-      <div id="story-ex" style="display:none"></div>
-      <div id="reels-ex" style="display:none">
-        <div style="background:#0a0a12;border:1px solid #1a1a2e;border-radius:10px;padding:16px;margin-bottom:14px">
-          <div class="ct">🎬 Opções do Reel</div>
-          <div class="fg" style="margin-bottom:0"><label class="fl">Capa (thumbnail) — URL opcional</label><input type="url" id="r-cover" placeholder="https://..."></div>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="ct">Agendamento</div>
-      <div class="tabs">
-        <button class="tb active" data-s="now" onclick="setSched(this,'now')">🚀 Publicar agora</button>
-        <button class="tb" data-s="later" onclick="setSched(this,'later')">🕐 Agendar</button>
-      </div>
-      <div id="sched-w" style="display:none"><label class="fl">Data e hora</label><input type="datetime-local" id="sched-dt"></div>
-    </div>
-    <div class="card">
-      <div class="ct">Publicar em (<span id="sel-count">0</span> selecionadas)</div>
-      <div style="display:flex;gap:8px;margin-bottom:12px">
-        <button class="btn bs bsm" onclick="selAll()">Todas</button>
-        <button class="btn bs bsm" onclick="selNone()">Nenhuma</button>
-      </div>
-      <div class="cl" id="acc-cl"><p style="color:#6b6b8a;font-size:13px">Nenhuma conta. <a href="#" onclick="nav('accounts');return false" style="color:#c084fc">Adicionar →</a></p></div>
-    </div>
-    <button class="btn bp" style="width:100%;padding:14px;font-size:15px" onclick="submit()"><span id="pub-txt">Publicar / Agendar →</span></button>
-    <div id="prog-w" style="display:none;margin-top:12px">
-      <div style="font-size:12px;color:#9090aa;margin-bottom:4px" id="prog-lbl">Aguardando...</div>
-      <div class="pb"><div class="pf" id="prog-f" style="width:0%"></div></div>
-    </div>
-  </div>
+<!-- CREATE -->
+<div class="page" id="page-create">
+<div class="pt">Criar Post</div><div class="ps">Feed, Story e Reels com polling automático</div>
+<div class="card">
+<div class="ct">Tipo</div>
+<div class="tabs">
+<button class="tb active" data-t="FEED" onclick="setType(this,'FEED')">📷 Feed</button>
+<button class="tb" data-t="STORIES" onclick="setType(this,'STORIES')">⚡ Story</button>
+<button class="tb" data-t="REELS" onclick="setType(this,'REELS')">🎬 Reels</button>
+</div>
+<div class="fg">
+<label class="fl" id="ml">URL pública da imagem (JPG/PNG)</label>
+<input type="url" id="murl" placeholder="https://..." oninput="prevMedia()">
+<div id="mhints" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+<span class="bdg bi">JPG / PNG</span><span class="bdg bi">URL HTTPS pública</span>
+</div>
+</div>
+<div id="mprev" style="display:none;margin-bottom:14px;text-align:center">
+<img id="mprev-img" src="" style="display:none;max-height:200px;border-radius:8px;max-width:100%">
+<video id="mprev-vid" src="" controls style="display:none;max-height:200px;border-radius:8px;max-width:100%"></video>
+</div>
+<div class="fg" id="cap-wrap">
+<label class="fl">Legenda</label>
+<textarea id="cap" maxlength="2200" oninput="this.nextElementSibling.querySelector('span').textContent=this.value.length" placeholder="Legenda, #hashtags e emojis 😊"></textarea>
+<div class="cc"><span>0</span> / 2200</div>
+</div>
+<div id="story-ex" style="display:none"></div>
+<div id="reels-ex" style="display:none">
+<div style="background:#0a0a12;border:1px solid #1a1a2e;border-radius:10px;padding:16px;margin-bottom:14px">
+<div class="ct">🎬 Opções do Reel</div>
+<div class="fg" style="margin-bottom:0"><label class="fl">Capa (thumbnail) — URL opcional</label><input type="url" id="r-cover" placeholder="https://..."></div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="ct">Agendamento</div>
+<div class="tabs">
+<button class="tb active" data-s="now" onclick="setSched(this,'now')">🚀 Publicar agora</button>
+<button class="tb" data-s="later" onclick="setSched(this,'later')">🕐 Agendar</button>
+</div>
+<div id="sched-w" style="display:none"><label class="fl">Data e hora</label><input type="datetime-local" id="sched-dt"></div>
+</div>
+<div class="card">
+<div class="ct">Publicar em (<span id="sel-count">0</span> selecionadas)</div>
+<div style="display:flex;gap:8px;margin-bottom:12px">
+<button class="btn bs bsm" onclick="selAll()">Todas</button>
+<button class="btn bs bsm" onclick="selNone()">Nenhuma</button>
+</div>
+<div class="cl" id="acc-cl"><p style="color:#6b6b8a;font-size:13px">Nenhuma conta. <a href="#" onclick="nav('accounts');return false" style="color:#c084fc">Adicionar →</a></p></div>
+</div>
+<button class="btn bp" style="width:100%;padding:14px;font-size:15px" onclick="submit()"><span id="pub-txt">Publicar / Agendar →</span></button>
+<div id="prog-w" style="display:none;margin-top:12px">
+<div style="font-size:12px;color:#9090aa;margin-bottom:4px" id="prog-lbl">Aguardando...</div>
+<div class="pb"><div class="pf" id="prog-f" style="width:0%"></div></div>
+</div>
+</div>
 
-  <!-- QUEUE -->
-  <div class="page" id="page-queue">
-    <div class="pt">Fila de Posts</div><div class="ps">Histórico e agendados</div>
-    <div style="display:flex;gap:4px;margin-bottom:20px;flex-wrap:wrap">
-      <button class="tb active" data-f="all" onclick="fq(this,'all')">Todos</button>
-      <button class="tb" data-f="scheduled" onclick="fq(this,'scheduled')">Agendados</button>
-      <button class="tb" data-f="done" onclick="fq(this,'done')">Publicados</button>
-      <button class="tb" data-f="error" onclick="fq(this,'error')">Falhos</button>
-    </div>
-    <div id="q-list"></div>
-    <p id="q-empty" style="color:#6b6b8a;font-size:13px;display:none">Nenhum post nesta categoria.</p>
-  </div>
+<!-- QUEUE -->
+<div class="page" id="page-queue">
+<div class="pt">Fila de Posts</div><div class="ps">Histórico e agendados</div>
+<div style="display:flex;gap:4px;margin-bottom:20px;flex-wrap:wrap">
+<button class="tb active" data-f="all" onclick="fq(this,'all')">Todos</button>
+<button class="tb" data-f="scheduled" onclick="fq(this,'scheduled')">Agendados</button>
+<button class="tb" data-f="done" onclick="fq(this,'done')">Publicados</button>
+<button class="tb" data-f="error" onclick="fq(this,'error')">Falhos</button>
+</div>
+<div id="q-list"></div>
+<p id="q-empty" style="color:#6b6b8a;font-size:13px;display:none">Nenhum post nesta categoria.</p>
+</div>
 
-  <!-- ACCOUNTS -->
-  <div class="page" id="page-accounts">
-    <div class="pt">Contas</div><div class="ps">Gerencie até 25 contas Instagram</div>
-    <div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap">
-      <button class="btn bp bsm" onclick="startIgOAuth()" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);border:none;display:flex;align-items:center;gap:8px">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-        Conectar Instagram
-      </button>
-      <button class="btn bs bsm" onclick="openAdd()">+ Adicionar manualmente</button>
+<!-- ACCOUNTS -->
+<div class="page" id="page-accounts">
+<div class="pt">Contas</div><div class="ps">Gerencie até 25 contas Instagram</div>
+<div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap">
+<a href="https://api.instagram.com/oauth/authorize?client_id=1754428192387942&redirect_uri=https://instamatrixv11.netlify.app/.netlify/functions/auth-callback-ig&scope=user_profile,user_media&response_type=code"
+style="background:#E1306C;color:white;padding:10px 20px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-flex;align-items:center;gap:8px;font-size:13px">
+🔗 Conectar com Instagram
+</a>
+<button class="btn bs bsm" onclick="openAdd()">+ Adicionar manualmente</button>
+</div>
+<div id="acc-list"></div>
+<p id="acc-empty" style="color:#6b6b8a;font-size:13px;display:none">Nenhuma conta ainda.</p>
+</div>
 
-    </div>
-    <div id="acc-list"></div>
-    <p id="acc-empty" style="color:#6b6b8a;font-size:13px;display:none">Nenhuma conta ainda.</p>
-  </div>
+<!-- SETTINGS -->
+<div class="page" id="page-settings">
+<div class="pt">Configurações</div><div class="ps">Replicação automática e tokens</div>
+<div class="card">
+<div class="ct">Conta matriz</div>
+<div class="fg" style="margin-bottom:4px"><label class="fl">Selecionar conta matriz</label><select id="mz-sel"><option value="">— Nenhuma —</option></select></div>
+<p style="font-size:12px;color:#6b6b8a">Usada como referência para replicação automática.</p>
+</div>
+<div class="card">
+<div class="ct">Replicação automática</div>
+<div class="tr"><div><div style="font-size:13px;color:#c8c8e0">Replicar posts da conta matriz</div><div style="font-size:11px;color:#6b6b8a;margin-top:2px">Posts da matriz espelhados automaticamente</div></div><label class="tgl"><input type="checkbox" id="t-rep"><span class="tsl"></span></label></div>
+<div class="tr"><div><div style="font-size:13px;color:#c8c8e0">Replicar Stories</div><div style="font-size:11px;color:#6b6b8a;margin-top:2px">Stories da matriz para todas as contas</div></div><label class="tgl"><input type="checkbox" id="t-sto"><span class="tsl"></span></label></div>
+<div class="tr"><div><div style="font-size:13px;color:#c8c8e0">Manter menção nos Stories replicados</div><div style="font-size:11px;color:#6b6b8a;margin-top:2px">A mesma menção de perfil é replicada</div></div><label class="tgl"><input type="checkbox" id="t-stk"><span class="tsl"></span></label></div>
+</div>
+<div class="card">
+<div class="ct">Status dos tokens</div>
+<div id="tok-list"><p style="font-size:13px;color:#6b6b8a">Nenhuma conta cadastrada.</p></div>
+<button class="btn bs bsm" style="margin-top:12px" onclick="chkAll()">🔄 Verificar todos</button>
+</div>
+<div class="card" style="border-color:#3d1a1a">
+<div class="ct" style="color:#f87171">Zona de perigo</div>
+<button class="btn bd bsm" onclick="clearData()">🗑️ Apagar todos os dados</button>
+</div>
+</div>
 
-  <!-- SETTINGS -->
-  <div class="page" id="page-settings">
-    <div class="pt">Configurações</div><div class="ps">Replicação automática e tokens</div>
-    <div class="card">
-      <div class="ct">Conta matriz</div>
-      <div class="fg" style="margin-bottom:4px"><label class="fl">Selecionar conta matriz</label><select id="mz-sel"><option value="">— Nenhuma —</option></select></div>
-      <p style="font-size:12px;color:#6b6b8a">Usada como referência para replicação automática.</p>
-    </div>
-    <div class="card">
-      <div class="ct">Replicação automática</div>
-      <div class="tr"><div><div style="font-size:13px;color:#c8c8e0">Replicar posts da conta matriz</div><div style="font-size:11px;color:#6b6b8a;margin-top:2px">Posts da matriz espelhados automaticamente</div></div><label class="tgl"><input type="checkbox" id="t-rep"><span class="tsl"></span></label></div>
-      <div class="tr"><div><div style="font-size:13px;color:#c8c8e0">Replicar Stories</div><div style="font-size:11px;color:#6b6b8a;margin-top:2px">Stories da matriz para todas as contas</div></div><label class="tgl"><input type="checkbox" id="t-sto"><span class="tsl"></span></label></div>
-      <div class="tr"><div><div style="font-size:13px;color:#c8c8e0">Manter menção nos Stories replicados</div><div style="font-size:11px;color:#6b6b8a;margin-top:2px">A mesma menção de perfil é replicada</div></div><label class="tgl"><input type="checkbox" id="t-stk"><span class="tsl"></span></label></div>
-    </div>
-    <div class="card">
-      <div class="ct">Status dos tokens</div>
-      <div id="tok-list"><p style="font-size:13px;color:#6b6b8a">Nenhuma conta cadastrada.</p></div>
-      <button class="btn bs bsm" style="margin-top:12px" onclick="chkAll()">🔄 Verificar todos</button>
-    </div>
-    <div class="card" style="border-color:#3d1a1a">
-      <div class="ct" style="color:#f87171">Zona de perigo</div>
-      <button class="btn bd bsm" onclick="clearData()">🗑️ Apagar todos os dados</button>
-    </div>
-  </div>
+<!-- LOOP -->
+<div class="page" id="page-loop">
+<div class="pt">Loop Automático</div>
+<div class="ps">Dois loops independentes — Loop A para contas aquecidas, Loop B para aquecimento</div>
 
-  <!-- LOOP -->
-  <div class="page" id="page-loop">
-    <div class="pt">Loop Automático</div>
-    <div class="ps">Dois loops independentes — Loop A para contas aquecidas, Loop B para aquecimento</div>
+<div style="display:flex;gap:8px;margin-bottom:20px">
+<button class="btn bp" id="tab-a-btn" onclick="switchLoopTab('a')" style="flex:1;padding:10px;font-size:13px">🚀 Loop A — Velocidade Total</button>
+<button class="btn bs" id="tab-b-btn" onclick="switchLoopTab('b')" style="flex:1;padding:10px;font-size:13px">🌱 Loop B — Aquecimento</button>
+</div>
 
-    <div style="display:flex;gap:8px;margin-bottom:20px">
-      <button class="btn bp" id="tab-a-btn" onclick="switchLoopTab('a')" style="flex:1;padding:10px;font-size:13px">🚀 Loop A — Velocidade Total</button>
-      <button class="btn bs" id="tab-b-btn" onclick="switchLoopTab('b')" style="flex:1;padding:10px;font-size:13px">🌱 Loop B — Aquecimento</button>
-    </div>
+<!-- ═══ LOOP A ═══ -->
+<div id="loop-tab-a">
+<div id="loop-banner" style="background:#0f1a2d;border:1px solid #1e3a5f;border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:14px">
+<div style="width:10px;height:10px;border-radius:50%;background:#6b6b8a;flex-shrink:0" id="loop-dot"></div>
+<div style="flex:1">
+<div style="font-size:13px;font-weight:600;color:#e8e8f0" id="loop-status-txt">Loop A inativo</div>
+<div style="font-size:11px;color:#6b6b8a;margin-top:2px" id="loop-next-txt">—</div>
+</div>
+<div style="text-align:right">
+<div style="font-size:22px;font-weight:700;color:#c084fc" id="loop-count-today">0</div>
+<div style="font-size:10px;color:#6b6b8a">publicados hoje</div>
+</div>
+</div>
+<div style="margin-bottom:20px">
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#6b6b8a;margin-bottom:6px">
+<span>Progresso do dia</span><span id="loop-prog-lbl">0 / 50</span>
+</div>
+<div class="pb" style="height:8px"><div class="pf" id="loop-prog-f" style="width:0%"></div></div>
+</div>
+<div class="card">
+<div class="ct">URLs dos vídeos (uma por linha)</div>
+<div class="fg">
+<textarea id="loop-urls" rows="6" placeholder="https://cdn.exemplo.com/video1.mp4&#10;https://cdn.exemplo.com/video2.mp4"></textarea>
+<div class="cc"><span id="loop-url-count">0</span> URL(s) · repetidas em ciclo</div>
+</div>
+<div class="fg">
+<label class="fl">Legendas (uma por linha — sorteada aleatoriamente)</label>
+<textarea id="loop-cap" rows="4" placeholder="Legenda 1 com #hashtags 😊&#10;Legenda 2 diferente 🔥"></textarea>
+<div class="cc"><span id="loop-cap-count">0</span> legenda(s)</div>
+</div>
+<div class="fg">
+<label class="fl">⏱ Intervalo entre posts do lote</label>
+<select id="loop-stagger-mode">
+<option value="fixed">Fixo (15s entre posts)</option>
+<option value="stagger" selected>Escalonado (1º imediato → +10min → +12min → +15min...)</option>
+<option value="random">Aleatório (entre 8 e 18 minutos)</option>
+</select>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+<div>
+<label class="fl">Posts por hora</label>
+<select id="loop-per-hour">
+<option value="1">1 por hora</option>
+<option value="2">2 por hora</option>
+<option value="3">3 por hora</option>
+<option value="4" selected>4 por hora</option>
+</select>
+</div>
+<div>
+<label class="fl">Limite diário</label>
+<select id="loop-daily-limit">
+<option value="10">10 por dia</option>
+<option value="20">20 por dia</option>
+<option value="30">30 por dia</option>
+<option value="40">40 por dia</option>
+<option value="50" selected>50 por dia</option>
+</select>
+</div>
+</div>
+<div class="fg">
+<label class="fl">Tipo de publicação</label>
+<select id="loop-type">
+<option value="REELS">🎬 Reels</option>
+<option value="FEED">📷 Feed (vídeo)</option>
+<option value="STORIES">⚡ Stories</option>
+</select>
+</div>
+<div class="ct" style="margin-top:8px">Contas que vão receber os posts</div>
+<div style="display:flex;gap:8px;margin-bottom:10px">
+<button class="btn bs bsm" onclick="loopSelAll()">Todas</button>
+<button class="btn bs bsm" onclick="loopSelNone()">Nenhuma</button>
+</div>
+<div class="cl" id="loop-acc-cl"></div>
+</div>
+<div style="display:flex;gap:10px;margin-bottom:20px">
+<button class="btn bp" style="flex:1;padding:14px;font-size:14px" id="loop-start-btn" onclick="loopStart()">▶ Iniciar Loop A</button>
+<button class="btn bd" style="padding:14px 24px;font-size:14px" id="loop-stop-btn" onclick="loopStop()" disabled>⏹ Parar</button>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+<div class="ct" style="margin-bottom:0">Log — Loop A</div>
+<button class="btn bs bxs" onclick="document.getElementById('loop-log').innerHTML='';document.getElementById('loop-log-empty').style.display='block'">Limpar</button>
+</div>
+<div id="loop-log" style="font-size:11px;font-family:monospace;color:#9090aa;max-height:260px;overflow-y:auto;line-height:1.9"></div>
+<p id="loop-log-empty" style="font-size:12px;color:#6b6b8a">O log aparecerá aqui quando o loop estiver ativo.</p>
+</div>
+</div>
 
-    <!-- ═══ LOOP A ═══ -->
-    <div id="loop-tab-a">
-      <div id="loop-banner" style="background:#0f1a2d;border:1px solid #1e3a5f;border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:14px">
-        <div style="width:10px;height:10px;border-radius:50%;background:#6b6b8a;flex-shrink:0" id="loop-dot"></div>
-        <div style="flex:1">
-          <div style="font-size:13px;font-weight:600;color:#e8e8f0" id="loop-status-txt">Loop A inativo</div>
-          <div style="font-size:11px;color:#6b6b8a;margin-top:2px" id="loop-next-txt">—</div>
-        </div>
-        <div style="text-align:right">
-          <div style="font-size:22px;font-weight:700;color:#c084fc" id="loop-count-today">0</div>
-          <div style="font-size:10px;color:#6b6b8a">publicados hoje</div>
-        </div>
-      </div>
-      <div style="margin-bottom:20px">
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:#6b6b8a;margin-bottom:6px">
-          <span>Progresso do dia</span><span id="loop-prog-lbl">0 / 50</span>
-        </div>
-        <div class="pb" style="height:8px"><div class="pf" id="loop-prog-f" style="width:0%"></div></div>
-      </div>
-      <div class="card">
-        <div class="ct">URLs dos vídeos (uma por linha)</div>
-        <div class="fg">
-          <textarea id="loop-urls" rows="6" placeholder="https://cdn.exemplo.com/video1.mp4&#10;https://cdn.exemplo.com/video2.mp4"></textarea>
-          <div class="cc"><span id="loop-url-count">0</span> URL(s) · repetidas em ciclo</div>
-        </div>
-        <div class="fg">
-          <label class="fl">Legendas (uma por linha — sorteada aleatoriamente)</label>
-          <textarea id="loop-cap" rows="4" placeholder="Legenda 1 com #hashtags 😊&#10;Legenda 2 diferente 🔥"></textarea>
-          <div class="cc"><span id="loop-cap-count">0</span> legenda(s)</div>
-        </div>
-        <div class="fg">
-          <label class="fl">⏱ Intervalo entre posts do lote</label>
-          <select id="loop-stagger-mode">
-            <option value="fixed">Fixo (15s entre posts)</option>
-            <option value="stagger" selected>Escalonado (1º imediato → +10min → +12min → +15min...)</option>
-            <option value="random">Aleatório (entre 8 e 18 minutos)</option>
-          </select>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
-          <div>
-            <label class="fl">Posts por hora</label>
-            <select id="loop-per-hour">
-              <option value="1">1 por hora</option>
-              <option value="2">2 por hora</option>
-              <option value="3">3 por hora</option>
-              <option value="4" selected>4 por hora</option>
-            </select>
-          </div>
-          <div>
-            <label class="fl">Limite diário</label>
-            <select id="loop-daily-limit">
-              <option value="10">10 por dia</option>
-              <option value="20">20 por dia</option>
-              <option value="30">30 por dia</option>
-              <option value="40">40 por dia</option>
-              <option value="50" selected>50 por dia</option>
-            </select>
-          </div>
-        </div>
-        <div class="fg">
-          <label class="fl">Tipo de publicação</label>
-          <select id="loop-type">
-            <option value="REELS">🎬 Reels</option>
-            <option value="FEED">📷 Feed (vídeo)</option>
-            <option value="STORIES">⚡ Stories</option>
-          </select>
-        </div>
-        <div class="ct" style="margin-top:8px">Contas que vão receber os posts</div>
-        <div style="display:flex;gap:8px;margin-bottom:10px">
-          <button class="btn bs bsm" onclick="loopSelAll()">Todas</button>
-          <button class="btn bs bsm" onclick="loopSelNone()">Nenhuma</button>
-        </div>
-        <div class="cl" id="loop-acc-cl"></div>
-      </div>
-      <div style="display:flex;gap:10px;margin-bottom:20px">
-        <button class="btn bp" style="flex:1;padding:14px;font-size:14px" id="loop-start-btn" onclick="loopStart()">▶ Iniciar Loop A</button>
-        <button class="btn bd" style="padding:14px 24px;font-size:14px" id="loop-stop-btn" onclick="loopStop()" disabled>⏹ Parar</button>
-      </div>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <div class="ct" style="margin-bottom:0">Log — Loop A</div>
-          <button class="btn bs bxs" onclick="document.getElementById('loop-log').innerHTML='';document.getElementById('loop-log-empty').style.display='block'">Limpar</button>
-        </div>
-        <div id="loop-log" style="font-size:11px;font-family:monospace;color:#9090aa;max-height:260px;overflow-y:auto;line-height:1.9"></div>
-        <p id="loop-log-empty" style="font-size:12px;color:#6b6b8a">O log aparecerá aqui quando o loop estiver ativo.</p>
-      </div>
-    </div>
+<!-- ═══ LOOP B (AQUECIMENTO) ═══ -->
+<div id="loop-tab-b" style="display:none">
+<div style="background:#0f1a00;border:1px solid #1e3a00;border-radius:10px;padding:14px 18px;margin-bottom:20px">
+<div style="font-size:12px;font-weight:700;color:#86efac;margin-bottom:6px">🌱 Modo Aquecimento — Stage 1</div>
+<div style="font-size:12px;color:#6b6b8a;line-height:1.8">
+• Máximo <b style="color:#e8e8f0">1 post por hora</b> por conta<br>
+• Máximo <b style="color:#e8e8f0">10 posts por dia</b> por conta<br>
+• Todas as contas postam <b style="color:#e8e8f0">simultaneamente</b> a cada ciclo de 1h<br>
+• URL pública de vídeo (igual Loop A)
+</div>
+</div>
 
-    <!-- ═══ LOOP B (AQUECIMENTO) ═══ -->
-    <div id="loop-tab-b" style="display:none">
-      <div style="background:#0f1a00;border:1px solid #1e3a00;border-radius:10px;padding:14px 18px;margin-bottom:20px">
-        <div style="font-size:12px;font-weight:700;color:#86efac;margin-bottom:6px">🌱 Modo Aquecimento — Stage 1</div>
-        <div style="font-size:12px;color:#6b6b8a;line-height:1.8">
-          • Máximo <b style="color:#e8e8f0">1 post por hora</b> por conta<br>
-          • Máximo <b style="color:#e8e8f0">10 posts por dia</b> por conta<br>
-          • Todas as contas postam <b style="color:#e8e8f0">simultaneamente</b> a cada ciclo de 1h<br>
-          • URL pública de vídeo (igual Loop A)
-        </div>
-      </div>
+<div id="loopb-banner" style="background:#0f1a0d;border:1px solid #1e3a1e;border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:14px">
+<div style="width:10px;height:10px;border-radius:50%;background:#6b6b8a;flex-shrink:0" id="loopb-dot"></div>
+<div style="flex:1">
+<div style="font-size:13px;font-weight:600;color:#e8e8f0" id="loopb-status-txt">Loop B inativo</div>
+<div style="font-size:11px;color:#6b6b8a;margin-top:2px" id="loopb-next-txt">—</div>
+</div>
+<div style="text-align:right">
+<div style="font-size:22px;font-weight:700;color:#86efac" id="loopb-count-today">0</div>
+<div style="font-size:10px;color:#6b6b8a">publicados hoje</div>
+</div>
+</div>
 
-      <!-- Banner de status Loop B -->
-      <div id="loopb-banner" style="background:#0f1a0d;border:1px solid #1e3a1e;border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:14px">
-        <div style="width:10px;height:10px;border-radius:50%;background:#6b6b8a;flex-shrink:0" id="loopb-dot"></div>
-        <div style="flex:1">
-          <div style="font-size:13px;font-weight:600;color:#e8e8f0" id="loopb-status-txt">Loop B inativo</div>
-          <div style="font-size:11px;color:#6b6b8a;margin-top:2px" id="loopb-next-txt">—</div>
-        </div>
-        <div style="text-align:right">
-          <div style="font-size:22px;font-weight:700;color:#86efac" id="loopb-count-today">0</div>
-          <div style="font-size:10px;color:#6b6b8a">publicados hoje</div>
-        </div>
-      </div>
+<div style="margin-bottom:20px">
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#6b6b8a;margin-bottom:6px">
+<span>Progresso do dia (aquecimento)</span><span id="loopb-prog-lbl">0 / 10</span>
+</div>
+<div class="pb" style="height:8px"><div style="height:100%;width:0%;background:#16a34a;border-radius:6px;transition:width .4s" id="loopb-prog-f"></div></div>
+</div>
 
-      <div style="margin-bottom:20px">
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:#6b6b8a;margin-bottom:6px">
-          <span>Progresso do dia (aquecimento)</span><span id="loopb-prog-lbl">0 / 10</span>
-        </div>
-        <div class="pb" style="height:8px"><div style="height:100%;width:0%;background:#16a34a;border-radius:6px;transition:width .4s" id="loopb-prog-f"></div></div>
-      </div>
+<div class="card">
+<div class="ct">URLs dos vídeos (uma por linha)</div>
+<div class="fg">
+<textarea id="loopb-urls" rows="6" placeholder="https://cdn.exemplo.com/video1.mp4&#10;https://cdn.exemplo.com/video2.mp4"></textarea>
+<div class="cc"><span id="loopb-url-count">0</span> URL(s) · repetidas em ciclo</div>
+</div>
+<div class="fg">
+<label class="fl">Legendas (uma por linha — sorteada aleatoriamente)</label>
+<textarea id="loopb-cap" rows="4" placeholder="Legenda 1&#10;Legenda 2&#10;(deixe em branco para sem legenda)"></textarea>
+<div class="cc"><span id="loopb-cap-count">0</span> legenda(s)</div>
+</div>
+<div class="fg">
+<label class="fl">Tipo de publicação</label>
+<select id="loopb-type">
+<option value="REELS">🎬 Reels</option>
+<option value="FEED">📷 Feed (vídeo)</option>
+<option value="STORIES">⚡ Stories</option>
+</select>
+</div>
+<div class="ct" style="margin-top:8px">Contas em aquecimento (Stage 1)</div>
+<div style="display:flex;gap:8px;margin-bottom:10px">
+<button class="btn bs bsm" onclick="loopbSelAll()">Todas</button>
+<button class="btn bs bsm" onclick="loopbSelNone()">Nenhuma</button>
+</div>
+<div class="cl" id="loopb-acc-cl"></div>
+</div>
 
-      <div class="card">
-        <div class="ct">URLs dos vídeos (uma por linha)</div>
-        <div class="fg">
-          <textarea id="loopb-urls" rows="6" placeholder="https://cdn.exemplo.com/video1.mp4&#10;https://cdn.exemplo.com/video2.mp4"></textarea>
-          <div class="cc"><span id="loopb-url-count">0</span> URL(s) · repetidas em ciclo</div>
-        </div>
-        <div class="fg">
-          <label class="fl">Legendas (uma por linha — sorteada aleatoriamente)</label>
-          <textarea id="loopb-cap" rows="4" placeholder="Legenda 1&#10;Legenda 2&#10;(deixe em branco para sem legenda)"></textarea>
-          <div class="cc"><span id="loopb-cap-count">0</span> legenda(s)</div>
-        </div>
-        <div class="fg">
-          <label class="fl">Tipo de publicação</label>
-          <select id="loopb-type">
-            <option value="REELS">🎬 Reels</option>
-            <option value="FEED">📷 Feed (vídeo)</option>
-            <option value="STORIES">⚡ Stories</option>
-          </select>
-        </div>
-        <div class="ct" style="margin-top:8px">Contas em aquecimento (Stage 1)</div>
-        <div style="display:flex;gap:8px;margin-bottom:10px">
-          <button class="btn bs bsm" onclick="loopbSelAll()">Todas</button>
-          <button class="btn bs bsm" onclick="loopbSelNone()">Nenhuma</button>
-        </div>
-        <div class="cl" id="loopb-acc-cl"></div>
-      </div>
+<div style="display:flex;gap:10px;margin-bottom:20px">
+<button class="btn bp" style="flex:1;padding:14px;font-size:14px;background:#16a34a" id="loopb-start-btn" onclick="loopbStart()">▶ Iniciar Loop B</button>
+<button class="btn bd" style="padding:14px 24px;font-size:14px" id="loopb-stop-btn" onclick="loopbStop()" disabled>⏹ Parar</button>
+</div>
 
-      <div style="display:flex;gap:10px;margin-bottom:20px">
-        <button class="btn bp" style="flex:1;padding:14px;font-size:14px;background:#16a34a" id="loopb-start-btn" onclick="loopbStart()">▶ Iniciar Loop B</button>
-        <button class="btn bd" style="padding:14px 24px;font-size:14px" id="loopb-stop-btn" onclick="loopbStop()" disabled>⏹ Parar</button>
-      </div>
-
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <div class="ct" style="margin-bottom:0">Log — Loop B</div>
-          <button class="btn bs bxs" onclick="document.getElementById('loopb-log').innerHTML='';document.getElementById('loopb-log-empty').style.display='block'">Limpar</button>
-        </div>
-        <div id="loopb-log" style="font-size:11px;font-family:monospace;color:#9090aa;max-height:260px;overflow-y:auto;line-height:1.9"></div>
-        <p id="loopb-log-empty" style="font-size:12px;color:#6b6b8a">O log aparecerá aqui quando o Loop B estiver ativo.</p>
-      </div>
-    </div>
-  </div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+<div class="ct" style="margin-bottom:0">Log — Loop B</div>
+<button class="btn bs bxs" onclick="document.getElementById('loopb-log').innerHTML='';document.getElementById('loopb-log-empty').style.display='block'">Limpar</button>
+</div>
+<div id="loopb-log" style="font-size:11px;font-family:monospace;color:#9090aa;max-height:260px;overflow-y:auto;line-height:1.9"></div>
+<p id="loopb-log-empty" style="font-size:12px;color:#6b6b8a">O log aparecerá aqui quando o Loop B estiver ativo.</p>
+</div>
+</div>
+</div>
 
 </div><!-- /main -->
 
-<!-- MODAL -->
 <!-- MODAL Config App Instagram -->
 <div class="modal-o" id="modal-igcfg">
-  <div class="modal" style="width:460px">
-    <h2>⚙️ Configurar App do Instagram</h2>
-    <p style="font-size:12px;color:#6b6b8a;margin-bottom:16px">Configure uma vez — funciona em qualquer conta que você conectar.</p>
-    <div class="fg"><label class="fl">App ID do Instagram</label><input type="text" id="igcfg-appid" placeholder="175442819238794"></div>
-    <div class="fg"><label class="fl">App Secret do Instagram</label><input type="text" id="igcfg-secret" placeholder="abc123..."></div>
-    <div class="fg">
-      <label class="fl">Redirect URI (cole exatamente isso no Meta)</label>
-      <div style="display:flex;gap:8px">
-        <input type="text" id="igcfg-redirect" readonly style="color:#c084fc;font-size:11px">
-        <button class="btn bs bsm" onclick="copyIgRedirect()">Copiar</button>
-      </div>
-    </div>
-    <div style="background:#0a1a0a;border:1px solid #166534;border-radius:8px;padding:12px;font-size:11px;color:#9090aa;line-height:1.9;margin-bottom:16px">
-      <strong style="color:#4ade80">Onde encontrar no Meta:</strong><br>
-      developers.facebook.com → seu app → <strong>Instagram → API Setup</strong><br>
-      • <strong style="color:#c084fc">App ID</strong> = "ID do app do Instagram"<br>
-      • <strong style="color:#c084fc">App Secret</strong> = "Chave secreta do app do Instagram"<br>
-      • Cole a Redirect URI no item <strong>"3. Configure o login da empresa"</strong>
-    </div>
-    <div style="display:flex;gap:10px;justify-content:flex-end">
-      <button class="btn bs" onclick="document.getElementById('modal-igcfg').classList.remove('open')">Cancelar</button>
-      <button class="btn bp" onclick="saveIgCfg()">Salvar configuração</button>
-    </div>
-  </div>
+<div class="modal" style="width:460px">
+<h2>⚙️ Configurar App do Instagram</h2>
+<p style="font-size:12px;color:#6b6b8a;margin-bottom:16px">Configure uma vez — funciona em qualquer conta que você conectar.</p>
+<div class="fg"><label class="fl">App ID do Instagram</label><input type="text" id="igcfg-appid" placeholder="175442819238794"></div>
+<div class="fg"><label class="fl">App Secret do Instagram</label><input type="text" id="igcfg-secret" placeholder="abc123..."></div>
+<div class="fg">
+<label class="fl">Redirect URI (cole exatamente isso no Meta)</label>
+<div style="display:flex;gap:8px">
+<input type="text" id="igcfg-redirect" readonly style="color:#c084fc;font-size:11px">
+<button class="btn bs bsm" onclick="copyIgRedirect()">Copiar</button>
+</div>
+</div>
+<div style="background:#0a1a0a;border:1px solid #166534;border-radius:8px;padding:12px;font-size:11px;color:#9090aa;line-height:1.9;margin-bottom:16px">
+<strong style="color:#4ade80">Onde encontrar no Meta:</strong><br>
+developers.facebook.com → seu app → <strong>Instagram → API Setup</strong><br>
+• <strong style="color:#c084fc">App ID</strong> = "ID do app do Instagram"<br>
+• <strong style="color:#c084fc">App Secret</strong> = "Chave secreta do app do Instagram"<br>
+• Cole a Redirect URI no item <strong>"3. Configure o login da empresa"</strong>
+</div>
+<div style="display:flex;gap:10px;justify-content:flex-end">
+<button class="btn bs" onclick="document.getElementById('modal-igcfg').classList.remove('open')">Cancelar</button>
+<button class="btn bp" onclick="saveIgCfg()">Salvar configuração</button>
+</div>
+</div>
 </div>
 
 <!-- MODAL confirmar conta OAuth -->
 <div class="modal-o" id="modal-oauth-confirm">
-  <div class="modal" style="width:420px">
-    <h2>✅ Conta conectada!</h2>
-    <p style="font-size:12px;color:#6b6b8a;margin-bottom:16px">Confirme o nome de exibição e salve.</p>
-    <div class="fg"><label class="fl">Nome de exibição</label><input type="text" id="oc-name" placeholder="Ex: Conta Principal"></div>
-    <div class="fg"><label class="fl">@username</label><input type="text" id="oc-user" readonly style="color:#c084fc"></div>
-    <div class="fg"><label class="fl">Instagram ID</label><input type="text" id="oc-id" readonly style="color:#c084fc"></div>
-    <div style="display:flex;gap:10px;justify-content:flex-end">
-      <button class="btn bs" onclick="document.getElementById('modal-oauth-confirm').classList.remove('open')">Cancelar</button>
-      <button class="btn bp" onclick="saveOAuthConfirm()" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);border:none">Salvar conta</button>
-    </div>
-  </div>
+<div class="modal" style="width:420px">
+<h2>✅ Conta conectada!</h2>
+<p style="font-size:12px;color:#6b6b8a;margin-bottom:16px">Confirme o nome de exibição e salve.</p>
+<div class="fg"><label class="fl">Nome de exibição</label><input type="text" id="oc-name" placeholder="Ex: Conta Principal"></div>
+<div class="fg"><label class="fl">@username</label><input type="text" id="oc-user" readonly style="color:#c084fc"></div>
+<div class="fg"><label class="fl">Instagram ID</label><input type="text" id="oc-id" readonly style="color:#c084fc"></div>
+<div style="display:flex;gap:10px;justify-content:flex-end">
+<button class="btn bs" onclick="document.getElementById('modal-oauth-confirm').classList.remove('open')">Cancelar</button>
+<button class="btn bp" onclick="saveOAuthConfirm()" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);border:none">Salvar conta</button>
+</div>
+</div>
 </div>
 
 <div class="modal-o" id="modal-acc">
-  <div class="modal">
-    <h2 id="m-title">Nova conta</h2>
-    <div class="fg"><label class="fl">Nome de exibição *</label><input type="text" id="m-name" placeholder="Ex: Loja Principal"></div>
-    <div class="fg"><label class="fl">@username</label><input type="text" id="m-user" placeholder="seuperfil"></div>
-    <div class="fg"><label class="fl">Access Token da Meta API *</label><input type="text" id="m-tok" placeholder="EAAxxxxxxx..."></div>
-    <div class="fg"><label class="fl">Instagram Business Account ID *</label><input type="text" id="m-igid" placeholder="17841xxxxxxxxx"></div>
-    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:4px">
-      <button class="btn bs" onclick="closeM()">Cancelar</button>
-      <button class="btn bp" onclick="saveAcc()">Salvar conta</button>
-    </div>
-  </div>
+<div class="modal">
+<h2 id="m-title">Nova conta</h2>
+<div class="fg"><label class="fl">Nome de exibição *</label><input type="text" id="m-name" placeholder="Ex: Loja Principal"></div>
+<div class="fg"><label class="fl">@username</label><input type="text" id="m-user" placeholder="seuperfil"></div>
+<div class="fg"><label class="fl">Access Token da Meta API *</label><input type="text" id="m-tok" placeholder="EAAxxxxxxx..."></div>
+<div class="fg"><label class="fl">Instagram Business Account ID *</label><input type="text" id="m-igid" placeholder="17841xxxxxxxxx"></div>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:4px">
+<button class="btn bs" onclick="closeM()">Cancelar</button>
+<button class="btn bp" onclick="saveAcc()">Salvar conta</button>
+</div>
+</div>
 </div>
 
 <div id="toast-c"></div>
@@ -478,74 +474,74 @@ renderAll();
 setInterval(runScheduled,30000);
 
 function renderAll(){
-  renderStats();renderAccList();renderAccCL();renderQueue('all');renderOV();renderToks();renderMzSel();loadCfg();
-  document.getElementById('loop-urls').addEventListener('input',()=>{
-    document.getElementById('loop-url-count').textContent=loopGetUrls().length;
-  });
-  document.getElementById('loop-cap').addEventListener('input',()=>{
-    const lines=document.getElementById('loop-cap').value.split('\n').map(l=>l.trim()).filter(Boolean);
-    document.getElementById('loop-cap-count').textContent=lines.length;
-  });
-  document.getElementById('loopb-urls').addEventListener('input',()=>{
-    document.getElementById('loopb-url-count').textContent=loopbGetUrls().length;
-  });
-  document.getElementById('loopb-cap').addEventListener('input',()=>{
-    const lines=document.getElementById('loopb-cap').value.split('\n').map(l=>l.trim()).filter(Boolean);
-    document.getElementById('loopb-cap-count').textContent=lines.length;
-  });
+renderStats();renderAccList();renderAccCL();renderQueue('all');renderOV();renderToks();renderMzSel();loadCfg();
+document.getElementById('loop-urls').addEventListener('input',()=>{
+document.getElementById('loop-url-count').textContent=loopGetUrls().length;
+});
+document.getElementById('loop-cap').addEventListener('input',()=>{
+const lines=document.getElementById('loop-cap').value.split('\n').map(l=>l.trim()).filter(Boolean);
+document.getElementById('loop-cap-count').textContent=lines.length;
+});
+document.getElementById('loopb-urls').addEventListener('input',()=>{
+document.getElementById('loopb-url-count').textContent=loopbGetUrls().length;
+});
+document.getElementById('loopb-cap').addEventListener('input',()=>{
+const lines=document.getElementById('loopb-cap').value.split('\n').map(l=>l.trim()).filter(Boolean);
+document.getElementById('loopb-cap-count').textContent=lines.length;
+});
 }
 
 // ─── NAV ──────────────────────────────────────────────────────────────────────
 document.querySelectorAll('#sidebar nav a').forEach(a=>{
-  a.addEventListener('click',e=>{e.preventDefault();nav(a.dataset.p);});
+a.addEventListener('click',e=>{e.preventDefault();nav(a.dataset.p);});
 });
 function nav(p){
-  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-  document.querySelectorAll('#sidebar nav a').forEach(x=>x.classList.remove('active'));
-  document.getElementById('page-'+p).classList.add('active');
-  document.querySelector(`[data-p="${p}"]`).classList.add('active');
-  if(p==='create')renderAccCL();
-  if(p==='queue')renderQueue('all');
-  if(p==='loop'){renderLoopAccCL();loopUpdateUI();renderLoopbAccCL();loopbUpdateUI();}
-  if(p==='settings'){renderToks();renderMzSel();}
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('#sidebar nav a').forEach(x=>x.classList.remove('active'));
+document.getElementById('page-'+p).classList.add('active');
+document.querySelector(`[data-p="${p}"]`).classList.add('active');
+if(p==='create')renderAccCL();
+if(p==='queue')renderQueue('all');
+if(p==='loop'){renderLoopAccCL();loopUpdateUI();renderLoopbAccCL();loopbUpdateUI();}
+if(p==='settings'){renderToks();renderMzSel();}
 }
 
 // ─── TYPE / SCHED ─────────────────────────────────────────────────────────────
 function setType(btn,t){
-  document.querySelectorAll('.tb[data-t]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');cType=t;
-  const isV=t==='REELS',isS=t==='STORIES';
-  document.getElementById('ml').textContent=isV?'URL pública do vídeo (MP4)':isS?'URL pública da imagem ou vídeo':'URL pública da imagem (JPG/PNG)';
-  document.getElementById('story-ex').style.display=isS?'block':'none';
-  document.getElementById('reels-ex').style.display=isV?'block':'none';
-  document.getElementById('cap-wrap').style.display=isS?'none':'block';
-  prevMedia();
+document.querySelectorAll('.tb[data-t]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');cType=t;
+const isV=t==='REELS',isS=t==='STORIES';
+document.getElementById('ml').textContent=isV?'URL pública do vídeo (MP4)':isS?'URL pública da imagem ou vídeo':'URL pública da imagem (JPG/PNG)';
+document.getElementById('story-ex').style.display=isS?'block':'none';
+document.getElementById('reels-ex').style.display=isV?'block':'none';
+document.getElementById('cap-wrap').style.display=isS?'none':'block';
+prevMedia();
 }
 function setSched(btn,s){
-  document.querySelectorAll('.tb[data-s]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');cSched=s;
-  document.getElementById('sched-w').style.display=s==='later'?'block':'none';
-  if(s==='later'){const n=new Date();n.setMinutes(n.getMinutes()+15);document.getElementById('sched-dt').value=n.toISOString().slice(0,16);}
+document.querySelectorAll('.tb[data-s]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');cSched=s;
+document.getElementById('sched-w').style.display=s==='later'?'block':'none';
+if(s==='later'){const n=new Date();n.setMinutes(n.getMinutes()+15);document.getElementById('sched-dt').value=n.toISOString().slice(0,16);}
 }
 function prevMedia(){
-  const url=document.getElementById('murl').value.trim();
-  const img=document.getElementById('mprev-img'),vid=document.getElementById('mprev-vid'),w=document.getElementById('mprev');
-  if(!url){w.style.display='none';img.style.display='none';vid.style.display='none';return;}
-  const isV=/\.(mp4|mov|webm)/i.test(url)||cType==='REELS';
-  w.style.display='block';
-  if(isV){img.style.display='none';vid.style.display='block';vid.src=url;}
-  else{vid.style.display='none';img.style.display='block';img.src=url;}
+const url=document.getElementById('murl').value.trim();
+const img=document.getElementById('mprev-img'),vid=document.getElementById('mprev-vid'),w=document.getElementById('mprev');
+if(!url){w.style.display='none';img.style.display='none';vid.style.display='none';return;}
+const isV=/\.(mp4|mov|webm)/i.test(url)||cType==='REELS';
+w.style.display='block';
+if(isV){img.style.display='none';vid.style.display='block';vid.src=url;}
+else{vid.style.display='none';img.style.display='block';img.src=url;}
 }
 
 // ─── ACCOUNT CHECKLIST ───────────────────────────────────────────────────────
 function renderAccCL(){
-  const el=document.getElementById('acc-cl');
-  if(!S.accounts.length){el.innerHTML='<p style="color:#6b6b8a;font-size:13px">Nenhuma conta. <a href="#" onclick="nav(\'accounts\');return false" style="color:#c084fc">Adicionar →</a></p>';updSelCount();return;}
-  el.innerHTML=S.accounts.map(a=>`
-    <label class="ci" id="ci-${a.id}">
-      <input type="checkbox" id="chk-${a.id}" onchange="updSelCount();this.closest('.ci').classList.toggle('sel',this.checked)">
-      <div class="av" style="width:30px;height:30px;font-size:11px">${ini(a.name)}</div>
-      <div><div style="font-size:13px;font-weight:500">${esc(a.name)}</div><div style="font-size:11px;color:#6b6b8a">@${esc(a.username)}</div></div>
-    </label>`).join('');
-  updSelCount();
+const el=document.getElementById('acc-cl');
+if(!S.accounts.length){el.innerHTML='<p style="color:#6b6b8a;font-size:13px">Nenhuma conta. <a href="#" onclick="nav(\'accounts\');return false" style="color:#c084fc">Adicionar →</a></p>';updSelCount();return;}
+el.innerHTML=S.accounts.map(a=>`
+<label class="ci" id="ci-${a.id}">
+<input type="checkbox" id="chk-${a.id}" onchange="updSelCount();this.closest('.ci').classList.toggle('sel',this.checked)">
+<div class="av" style="width:30px;height:30px;font-size:11px">${ini(a.name)}</div>
+<div><div style="font-size:13px;font-weight:500">${esc(a.name)}</div><div style="font-size:11px;color:#6b6b8a">@${esc(a.username)}</div></div>
+</label>`).join('');
+updSelCount();
 }
 function updSelCount(){document.getElementById('sel-count').textContent=getSelected().length;}
 function selAll(){document.querySelectorAll('#acc-cl input[type=checkbox]').forEach(cb=>{cb.checked=true;cb.closest('.ci').classList.add('sel');});updSelCount();}
@@ -554,235 +550,233 @@ function getSelected(){return S.accounts.filter(a=>document.getElementById('chk-
 
 // ─── SUBMIT ───────────────────────────────────────────────────────────────────
 async function submit(){
-  const url=document.getElementById('murl').value.trim();
-  const cap=document.getElementById('cap').value.trim();
-  const sel=getSelected();
-  if(!url){toast('Cole a URL pública da mídia.','error');return;}
-  if(!sel.length){toast('Selecione ao menos uma conta.','error');return;}
-  const rCover=document.getElementById('r-cover').value.trim();
-  let schedAt=null;
-  if(cSched==='later'){
-    const v=document.getElementById('sched-dt').value;
-    if(!v){toast('Defina data/hora para agendamento.','error');return;}
-    schedAt=new Date(v).getTime();
-    if(schedAt<=Date.now()){toast('Agende para um horário futuro.','error');return;}
-  }
-  const entries=sel.map(acc=>({
-    id:uid(),accId:acc.id,accName:acc.name,accUser:acc.username,
-    type:cType,url,cap,rCover,schedAt,
-    status:schedAt?'scheduled':'pending',createdAt:Date.now(),err:null
-  }));
-  S.queue.push(...entries);save();renderQueue('all');renderStats();
-  if(!schedAt){await publishAll(entries);}
-  else{toast(`Agendado para ${new Date(schedAt).toLocaleString('pt-BR')} em ${sel.length} conta(s)!`,'success');nav('queue');}
+const url=document.getElementById('murl').value.trim();
+const cap=document.getElementById('cap').value.trim();
+const sel=getSelected();
+if(!url){toast('Cole a URL pública da mídia.','error');return;}
+if(!sel.length){toast('Selecione ao menos uma conta.','error');return;}
+const rCover=document.getElementById('r-cover').value.trim();
+let schedAt=null;
+if(cSched==='later'){
+const v=document.getElementById('sched-dt').value;
+if(!v){toast('Defina data/hora para agendamento.','error');return;}
+schedAt=new Date(v).getTime();
+if(schedAt<=Date.now()){toast('Agende para um horário futuro.','error');return;}
+}
+const entries=sel.map(acc=>({
+id:uid(),accId:acc.id,accName:acc.name,accUser:acc.username,
+type:cType,url,cap,rCover,schedAt,
+status:schedAt?'scheduled':'pending',createdAt:Date.now(),err:null
+}));
+S.queue.push(...entries);save();renderQueue('all');renderStats();
+if(!schedAt){await publishAll(entries);}
+else{toast(`Agendado para ${new Date(schedAt).toLocaleString('pt-BR')} em ${sel.length} conta(s)!`,'success');nav('queue');}
 }
 
 // ─── PUBLISH ENGINE ───────────────────────────────────────────────────────────
 async function publishAll(entries){
-  document.getElementById('pub-txt').textContent='Publicando...';
-  document.getElementById('prog-w').style.display='block';
-  let done=0;
-  for(const e of entries){
-    document.getElementById('prog-lbl').textContent=`Publicando em @${e.accUser}... (${done+1}/${entries.length})`;
-    document.getElementById('prog-f').style.width=`${Math.round((done/entries.length)*100)}%`;
-    updStatus(e.id,'publishing');
-    try{await pubOne(e);updStatus(e.id,'done');toast(`✅ Publicado: @${e.accUser}`,'success');}
-    catch(err){updStatus(e.id,'error',err.message);toast(`❌ @${e.accUser}: ${err.message}`,'error');}
-    done++;
-  }
-  document.getElementById('prog-f').style.width='100%';
-  document.getElementById('prog-lbl').textContent=`Concluído (${done} contas)`;
-  setTimeout(()=>{document.getElementById('prog-w').style.display='none';document.getElementById('prog-f').style.width='0%';},3500);
-  document.getElementById('pub-txt').textContent='Publicar / Agendar →';
-  renderStats();renderQueue('all');nav('queue');
+document.getElementById('pub-txt').textContent='Publicando...';
+document.getElementById('prog-w').style.display='block';
+let done=0;
+for(const e of entries){
+document.getElementById('prog-lbl').textContent=`Publicando em @${e.accUser}... (${done+1}/${entries.length})`;
+document.getElementById('prog-f').style.width=`${Math.round((done/entries.length)*100)}%`;
+updStatus(e.id,'publishing');
+try{await pubOne(e);updStatus(e.id,'done');toast(`✅ Publicado: @${e.accUser}`,'success');}
+catch(err){updStatus(e.id,'error',err.message);toast(`❌ @${e.accUser}: ${err.message}`,'error');}
+done++;
+}
+document.getElementById('prog-f').style.width='100%';
+document.getElementById('prog-lbl').textContent=`Concluído (${done} contas)`;
+setTimeout(()=>{document.getElementById('prog-w').style.display='none';document.getElementById('prog-f').style.width='0%';},3500);
+document.getElementById('pub-txt').textContent='Publicar / Agendar →';
+renderStats();renderQueue('all');nav('queue');
 }
 
-// pubOne — usa SEMPRE os campos padronizados: entry.url, entry.type, entry.cap, entry.accId
 async function pubOne(entry){
-  const acc=S.accounts.find(a=>a.id===entry.accId);
-  if(!acc)throw new Error('Conta não encontrada');
-  const url=entry.url;
-  const type=entry.type;
-  const cap=entry.cap||'';
-  const isVid=/\.(mp4|mov|webm)/i.test(url)||type==='REELS';
+const acc=S.accounts.find(a=>a.id===entry.accId);
+if(!acc)throw new Error('Conta não encontrada');
+const url=entry.url;
+const type=entry.type;
+const cap=entry.cap||'';
+const isVid=/\.(mp4|mov|webm)/i.test(url)||type==='REELS';
 
-  let cRes;
+let cRes;
 
-  if(type==='STORIES'){
-    const p={access_token:acc.token,media_type:'STORIES'};
-    if(isVid){p.video_url=url;}else{p.image_url=url;}
-    cRes=await igReq(`/${acc.igId}/media`,p);
-    if(!cRes.id)throw new Error(cRes.error?.message||'Falha ao criar container de Story');
-    if(isVid)await pollMedia(cRes.id,acc.token);
+if(type==='STORIES'){
+const p={access_token:acc.token,media_type:'STORIES'};
+if(isVid){p.video_url=url;}else{p.image_url=url;}
+cRes=await igReq(`/${acc.igId}/media`,p);
+if(!cRes.id)throw new Error(cRes.error?.message||'Falha ao criar container de Story');
+if(isVid)await pollMedia(cRes.id,acc.token);
 
-  }else if(type==='REELS'){
-    const p={access_token:acc.token,media_type:'REELS',video_url:url,share_to_feed:true};
-    if(cap)p.caption=cap;
-    if(entry.rCover)p.cover_url=entry.rCover;
-    cRes=await igReq(`/${acc.igId}/media`,p);
-    if(!cRes.id)throw new Error(cRes.error?.message||'Falha ao criar container de Reel');
-    await pollMedia(cRes.id,acc.token);
+}else if(type==='REELS'){
+const p={access_token:acc.token,media_type:'REELS',video_url:url,share_to_feed:true};
+if(cap)p.caption=cap;
+if(entry.rCover)p.cover_url=entry.rCover;
+cRes=await igReq(`/${acc.igId}/media`,p);
+if(!cRes.id)throw new Error(cRes.error?.message||'Falha ao criar container de Reel');
+await pollMedia(cRes.id,acc.token);
 
-  }else{
-    // FEED
-    const p={access_token:acc.token};
-    if(isVid){p.media_type='VIDEO';p.video_url=url;}
-    else{p.media_type='IMAGE';p.image_url=url;}
-    if(cap)p.caption=cap;
-    cRes=await igReq(`/${acc.igId}/media`,p);
-    if(!cRes.id)throw new Error(cRes.error?.message||'Falha ao criar container de Feed');
-    if(isVid)await pollMedia(cRes.id,acc.token);
-  }
+}else{
+const p={access_token:acc.token};
+if(isVid){p.media_type='VIDEO';p.video_url=url;}
+else{p.media_type='IMAGE';p.image_url=url;}
+if(cap)p.caption=cap;
+cRes=await igReq(`/${acc.igId}/media`,p);
+if(!cRes.id)throw new Error(cRes.error?.message||'Falha ao criar container de Feed');
+if(isVid)await pollMedia(cRes.id,acc.token);
+}
 
-  const pub=await igReq(`/${acc.igId}/media_publish`,{creation_id:cRes.id,access_token:acc.token});
-  if(!pub.id)throw new Error(pub.error?.message||'Falha ao publicar');
-  return pub.id;
+const pub=await igReq(`/${acc.igId}/media_publish`,{creation_id:cRes.id,access_token:acc.token});
+if(!pub.id)throw new Error(pub.error?.message||'Falha ao publicar');
+return pub.id;
 }
 
 async function igReq(path,body){
-  const r=await fetch(`https://graph.facebook.com/v19.0${path}`,{
-    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
-  });
-  return r.json();
+const r=await fetch(`https://graph.facebook.com/v19.0${path}`,{
+method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
+});
+return r.json();
 }
 
 async function pollMedia(creationId,token,max=24,interval=5000){
-  for(let i=0;i<max;i++){
-    const r=await fetch(`https://graph.facebook.com/v19.0/${creationId}?fields=status_code,status&access_token=${token}`);
-    const d=await r.json();
-    if(d.error)throw new Error(d.error.message);
-    if(d.status_code==='FINISHED')return;
-    if(d.status_code==='ERROR')throw new Error(`Processamento falhou: ${d.status||'desconhecido'}`);
-    await new Promise(r=>setTimeout(r,interval));
-  }
-  throw new Error('Timeout: vídeo não processou em 120s. Verifique se a URL é pública.');
+for(let i=0;i<max;i++){
+const r=await fetch(`https://graph.facebook.com/v19.0/${creationId}?fields=status_code,status&access_token=${token}`);
+const d=await r.json();
+if(d.error)throw new Error(d.error.message);
+if(d.status_code==='FINISHED')return;
+if(d.status_code==='ERROR')throw new Error(`Processamento falhou: ${d.status||'desconhecido'}`);
+await new Promise(r=>setTimeout(r,interval));
+}
+throw new Error('Timeout: vídeo não processou em 120s. Verifique se a URL é pública.');
 }
 
 async function runScheduled(){
-  const now=Date.now();
-  const due=S.queue.filter(e=>e.status==='scheduled'&&e.schedAt<=now);
-  for(const e of due){
-    updStatus(e.id,'publishing');
-    try{await pubOne(e);updStatus(e.id,'done');toast(`✅ Agendado publicado: @${e.accUser}`,'success');}
-    catch(err){updStatus(e.id,'error',err.message);}
-  }
-  if(due.length)renderStats();
+const now=Date.now();
+const due=S.queue.filter(e=>e.status==='scheduled'&&e.schedAt<=now);
+for(const e of due){
+updStatus(e.id,'publishing');
+try{await pubOne(e);updStatus(e.id,'done');toast(`✅ Agendado publicado: @${e.accUser}`,'success');}
+catch(err){updStatus(e.id,'error',err.message);}
+}
+if(due.length)renderStats();
 }
 
 function updStatus(id,status,err=null){
-  const e=S.queue.find(q=>q.id===id);
-  if(e){e.status=status;if(err)e.err=err;}
-  save();renderQueue('all');
+const e=S.queue.find(q=>q.id===id);
+if(e){e.status=status;if(err)e.err=err;}
+save();renderQueue('all');
 }
 
 // ─── QUEUE ────────────────────────────────────────────────────────────────────
 function fq(btn,f){
-  document.querySelectorAll('#page-queue .tb').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');renderQueue(f);
+document.querySelectorAll('#page-queue .tb').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');renderQueue(f);
 }
 function renderQueue(f){
-  const el=document.getElementById('q-list'),em=document.getElementById('q-empty');
-  let items=[...S.queue].reverse();
-  if(f!=='all'){const m={scheduled:['scheduled'],done:['done'],error:['error']};items=items.filter(i=>(m[f]||[]).includes(i.status));}
-  if(!items.length){el.innerHTML='';em.style.display='block';return;}
-  em.style.display='none';
-  el.innerHTML=items.map(it=>`
-    <div class="qi">
-      <div class="qt">${tIcon(it.type)}</div>
-      <div class="qinfo">
-        <div class="qcap">${esc(it.cap||it.url)}</div>
-        <div class="qmeta">@${esc(it.accUser)} · ${it.type} · ${fmtD(it.schedAt||it.createdAt)}</div>
-        ${it.err?`<div style="font-size:11px;color:#f87171;margin-top:3px">⚠ ${esc(it.err)}</div>`:''}
-      </div>
-      <span class="sb ${sSty(it.status)}">${sLbl(it.status)}</span>
-    </div>`).join('');
+const el=document.getElementById('q-list'),em=document.getElementById('q-empty');
+let items=[...S.queue].reverse();
+if(f!=='all'){const m={scheduled:['scheduled'],done:['done'],error:['error']};items=items.filter(i=>(m[f]||[]).includes(i.status));}
+if(!items.length){el.innerHTML='';em.style.display='block';return;}
+em.style.display='none';
+el.innerHTML=items.map(it=>`
+<div class="qi">
+<div class="qt">${tIcon(it.type)}</div>
+<div class="qinfo">
+<div class="qcap">${esc(it.cap||it.url)}</div>
+<div class="qmeta">@${esc(it.accUser)} · ${it.type} · ${fmtD(it.schedAt||it.createdAt)}</div>
+${it.err?`<div style="font-size:11px;color:#f87171;margin-top:3px">⚠ ${esc(it.err)}</div>`:''}
+</div>
+<span class="sb ${sSty(it.status)}">${sLbl(it.status)}</span>
+</div>`).join('');
 }
 
 // ─── ACCOUNTS ─────────────────────────────────────────────────────────────────
 function renderAccList(){
-  const el=document.getElementById('acc-list'),em=document.getElementById('acc-empty');
-  if(!S.accounts.length){el.innerHTML='';em.style.display='block';return;}
-  em.style.display='none';
-  el.innerHTML=S.accounts.map(a=>`
-    <div class="ai-item">
-      <div class="av">${ini(a.name)}</div>
-      <div class="ai-info">
-        <div class="ai-name">${esc(a.name)}</div>
-        <div class="ai-user">@${esc(a.username)} · ID: ${esc(a.igId)}</div>
-        <div style="font-size:11px;color:#6b6b8a;margin-top:2px" id="ts-${a.id}">Token: não verificado</div>
-      </div>
-      <div style="display:flex;gap:6px;flex-shrink:0">
-        <button class="btn bs bxs" onclick="chkTok('${a.id}')">Verificar</button>
-        <button class="btn bs bxs" onclick="editAcc('${a.id}')">Editar</button>
-        <button class="btn bd bxs" onclick="delAcc('${a.id}')">Remover</button>
-      </div>
-    </div>`).join('');
+const el=document.getElementById('acc-list'),em=document.getElementById('acc-empty');
+if(!S.accounts.length){el.innerHTML='';em.style.display='block';return;}
+em.style.display='none';
+el.innerHTML=S.accounts.map(a=>`
+<div class="ai-item">
+<div class="av">${ini(a.name)}</div>
+<div class="ai-info">
+<div class="ai-name">${esc(a.name)}</div>
+<div class="ai-user">@${esc(a.username)} · ID: ${esc(a.igId)}</div>
+<div style="font-size:11px;color:#6b6b8a;margin-top:2px" id="ts-${a.id}">Token: não verificado</div>
+</div>
+<div style="display:flex;gap:6px;flex-shrink:0">
+<button class="btn bs bxs" onclick="chkTok('${a.id}')">Verificar</button>
+<button class="btn bs bxs" onclick="editAcc('${a.id}')">Editar</button>
+<button class="btn bd bxs" onclick="delAcc('${a.id}')">Remover</button>
+</div>
+</div>`).join('');
 }
 function openAdd(){
-  if(S.accounts.length>=25){toast('Limite de 25 contas.','error');return;}
-  S.editId=null;document.getElementById('m-title').textContent='Nova conta';
-  ['m-name','m-user','m-tok','m-igid'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('modal-acc').classList.add('open');
+if(S.accounts.length>=25){toast('Limite de 25 contas.','error');return;}
+S.editId=null;document.getElementById('m-title').textContent='Nova conta';
+['m-name','m-user','m-tok','m-igid'].forEach(id=>document.getElementById(id).value='');
+document.getElementById('modal-acc').classList.add('open');
 }
 function editAcc(id){
-  const a=S.accounts.find(x=>x.id===id);if(!a)return;
-  S.editId=id;document.getElementById('m-title').textContent='Editar conta';
-  document.getElementById('m-name').value=a.name;document.getElementById('m-user').value=a.username;
-  document.getElementById('m-tok').value=a.token;document.getElementById('m-igid').value=a.igId;
-  document.getElementById('modal-acc').classList.add('open');
+const a=S.accounts.find(x=>x.id===id);if(!a)return;
+S.editId=id;document.getElementById('m-title').textContent='Editar conta';
+document.getElementById('m-name').value=a.name;document.getElementById('m-user').value=a.username;
+document.getElementById('m-tok').value=a.token;document.getElementById('m-igid').value=a.igId;
+document.getElementById('modal-acc').classList.add('open');
 }
 function saveAcc(){
-  const name=document.getElementById('m-name').value.trim();
-  const user=document.getElementById('m-user').value.trim().replace('@','');
-  const tok=document.getElementById('m-tok').value.trim();
-  const igId=document.getElementById('m-igid').value.trim();
-  if(!name||!tok||!igId){toast('Preencha nome, token e ID.','error');return;}
-  if(S.editId){const a=S.accounts.find(x=>x.id===S.editId);if(a){a.name=name;a.username=user;a.token=tok;a.igId=igId;}toast('Conta atualizada!','success');}
-  else{S.accounts.push({id:uid(),name,username:user,token:tok,igId});toast('Conta adicionada!','success');}
-  save();renderAll();closeM();
+const name=document.getElementById('m-name').value.trim();
+const user=document.getElementById('m-user').value.trim().replace('@','');
+const tok=document.getElementById('m-tok').value.trim();
+const igId=document.getElementById('m-igid').value.trim();
+if(!name||!tok||!igId){toast('Preencha nome, token e ID.','error');return;}
+if(S.editId){const a=S.accounts.find(x=>x.id===S.editId);if(a){a.name=name;a.username=user;a.token=tok;a.igId=igId;}toast('Conta atualizada!','success');}
+else{S.accounts.push({id:uid(),name,username:user,token:tok,igId});toast('Conta adicionada!','success');}
+save();renderAll();closeM();
 }
 function delAcc(id){if(!confirm('Remover esta conta?'))return;S.accounts=S.accounts.filter(a=>a.id!==id);save();renderAll();toast('Conta removida.','info');}
 
 async function chkTok(id){
-  const a=S.accounts.find(x=>x.id===id),el=document.getElementById('ts-'+id);
-  if(el)el.textContent='Verificando...';
-  try{
-    const r=await fetch(`https://graph.facebook.com/v19.0/${a.igId}?fields=id,username&access_token=${a.token}`);
-    const d=await r.json();
-    if(d.id){if(el){el.textContent=`✅ válido (@${d.username})`;el.style.color='#34d399';}toast(`Token OK: @${a.username}`,'success');}
-    else throw new Error(d.error?.message||'inválido');
-  }catch(e){if(el){el.textContent=`❌ ${e.message}`;el.style.color='#f87171';}toast(`Token inválido: ${e.message}`,'error');}
+const a=S.accounts.find(x=>x.id===id),el=document.getElementById('ts-'+id);
+if(el)el.textContent='Verificando...';
+try{
+const r=await fetch(`https://graph.facebook.com/v19.0/${a.igId}?fields=id,username&access_token=${a.token}`);
+const d=await r.json();
+if(d.id){if(el){el.textContent=`✅ válido (@${d.username})`;el.style.color='#34d399';}toast(`Token OK: @${a.username}`,'success');}
+else throw new Error(d.error?.message||'inválido');
+}catch(e){if(el){el.textContent=`❌ ${e.message}`;el.style.color='#f87171';}toast(`Token inválido: ${e.message}`,'error');}
 }
 async function chkAll(){for(const a of S.accounts)await chkTok(a.id);}
 
 function renderToks(){
-  const el=document.getElementById('tok-list');
-  if(!S.accounts.length){el.innerHTML='<p style="font-size:13px;color:#6b6b8a">Nenhuma conta cadastrada.</p>';return;}
-  el.innerHTML=S.accounts.map(a=>`
-    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1e1e2e">
-      <div class="av" style="width:28px;height:28px;font-size:11px">${ini(a.name)}</div>
-      <div style="flex:1"><div style="font-size:13px">${esc(a.name)}</div><div id="ts2-${a.id}" style="font-size:11px;color:#6b6b8a">não verificado</div></div>
-      <button class="btn bs bxs" onclick="chkTok2('${a.id}')">Verificar</button>
-    </div>`).join('');
+const el=document.getElementById('tok-list');
+if(!S.accounts.length){el.innerHTML='<p style="font-size:13px;color:#6b6b8a">Nenhuma conta cadastrada.</p>';return;}
+el.innerHTML=S.accounts.map(a=>`
+<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1e1e2e">
+<div class="av" style="width:28px;height:28px;font-size:11px">${ini(a.name)}</div>
+<div style="flex:1"><div style="font-size:13px">${esc(a.name)}</div><div id="ts2-${a.id}" style="font-size:11px;color:#6b6b8a">não verificado</div></div>
+<button class="btn bs bxs" onclick="chkTok2('${a.id}')">Verificar</button>
+</div>`).join('');
 }
 async function chkTok2(id){
-  const a=S.accounts.find(x=>x.id===id),el=document.getElementById('ts2-'+id);
-  if(el)el.textContent='Verificando...';
-  try{
-    const r=await fetch(`https://graph.facebook.com/v19.0/${a.igId}?fields=id,username&access_token=${a.token}`);
-    const d=await r.json();
-    if(d.id){if(el)el.innerHTML=`<span style="color:#34d399">✅ válido</span>`;}
-    else throw new Error(d.error?.message||'inválido');
-  }catch(e){if(el)el.innerHTML=`<span style="color:#f87171">❌ ${esc(e.message)}</span>`;}
+const a=S.accounts.find(x=>x.id===id),el=document.getElementById('ts2-'+id);
+if(el)el.textContent='Verificando...';
+try{
+const r=await fetch(`https://graph.facebook.com/v19.0/${a.igId}?fields=id,username&access_token=${a.token}`);
+const d=await r.json();
+if(d.id){if(el)el.innerHTML=`<span style="color:#34d399">✅ válido</span>`;}
+else throw new Error(d.error?.message||'inválido');
+}catch(e){if(el)el.innerHTML=`<span style="color:#f87171">❌ ${esc(e.message)}</span>`;}
 }
 function renderMzSel(){
-  const s=document.getElementById('mz-sel');
-  s.innerHTML='<option value="">— Nenhuma —</option>'+S.accounts.map(a=>`<option value="${a.id}"${S.cfg.matrizId===a.id?' selected':''}>${esc(a.name)}</option>`).join('');
+const s=document.getElementById('mz-sel');
+s.innerHTML='<option value="">— Nenhuma —</option>'+S.accounts.map(a=>`<option value="${a.id}"${S.cfg.matrizId===a.id?' selected':''}>${esc(a.name)}</option>`).join('');
 }
 function loadCfg(){
-  document.getElementById('t-rep').checked=S.cfg.rep;
-  document.getElementById('t-sto').checked=S.cfg.sto;
-  document.getElementById('t-stk').checked=S.cfg.stk;
+document.getElementById('t-rep').checked=S.cfg.rep;
+document.getElementById('t-sto').checked=S.cfg.sto;
+document.getElementById('t-stk').checked=S.cfg.stk;
 }
 document.getElementById('t-rep').addEventListener('change',e=>{S.cfg.rep=e.target.checked;save();});
 document.getElementById('t-sto').addEventListener('change',e=>{S.cfg.sto=e.target.checked;save();});
@@ -790,273 +784,244 @@ document.getElementById('t-stk').addEventListener('change',e=>{S.cfg.stk=e.targe
 document.getElementById('mz-sel').addEventListener('change',e=>{S.cfg.matrizId=e.target.value||null;save();});
 
 function renderOV(){
-  const el=document.getElementById('ov-accs');
-  if(!S.accounts.length){el.innerHTML='<p style="color:#6b6b8a;font-size:13px">Nenhuma conta ainda.</p>';return;}
-  el.innerHTML=S.accounts.map(a=>`
-    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1e1e2e">
-      <div class="av" style="width:28px;height:28px;font-size:11px">${ini(a.name)}</div>
-      <div><div style="font-size:13px;font-weight:500">${esc(a.name)}</div><div style="font-size:11px;color:#6b6b8a">@${esc(a.username)}</div></div>
-    </div>`).join('');
-  const ovq=document.getElementById('ov-queue'),ove=document.getElementById('ov-empty');
-  const rec=[...S.queue].reverse().slice(0,5);
-  if(!rec.length){ovq.innerHTML='';ove.style.display='block';return;}
-  ove.style.display='none';
-  ovq.innerHTML=rec.map(it=>`
-    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1e1e2e">
-      <span style="font-size:18px">${tIcon(it.type)}</span>
-      <div style="flex:1;min-width:0"><div style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.cap||it.url)}</div>
-      <div style="font-size:11px;color:#6b6b8a">@${esc(it.accUser)} · ${fmtD(it.createdAt)}</div></div>
-      <span class="sb ${sSty(it.status)}">${sLbl(it.status)}</span>
-    </div>`).join('');
+const el=document.getElementById('ov-accs');
+if(!S.accounts.length){el.innerHTML='<p style="color:#6b6b8a;font-size:13px">Nenhuma conta ainda.</p>';return;}
+el.innerHTML=S.accounts.map(a=>`
+<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1e1e2e">
+<div class="av" style="width:28px;height:28px;font-size:11px">${ini(a.name)}</div>
+<div><div style="font-size:13px;font-weight:500">${esc(a.name)}</div><div style="font-size:11px;color:#6b6b8a">@${esc(a.username)}</div></div>
+</div>`).join('');
+const ovq=document.getElementById('ov-queue'),ove=document.getElementById('ov-empty');
+const rec=[...S.queue].reverse().slice(0,5);
+if(!rec.length){ovq.innerHTML='';ove.style.display='block';return;}
+ove.style.display='none';
+ovq.innerHTML=rec.map(it=>`
+<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1e1e2e">
+<span style="font-size:18px">${tIcon(it.type)}</span>
+<div style="flex:1;min-width:0"><div style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.cap||it.url)}</div>
+<div style="font-size:11px;color:#6b6b8a">@${esc(it.accUser)} · ${fmtD(it.createdAt)}</div></div>
+<span class="sb ${sSty(it.status)}">${sLbl(it.status)}</span>
+</div>`).join('');
 }
 function renderStats(){
-  const today=new Date().toDateString();
-  document.getElementById('s-acc').textContent=S.accounts.length;
-  document.getElementById('s-q').textContent=S.queue.filter(q=>q.status==='scheduled'||q.status==='pending').length;
-  document.getElementById('s-today').textContent=S.queue.filter(q=>q.status==='done'&&new Date(q.createdAt).toDateString()===today).length;
-  document.getElementById('s-total').textContent=S.queue.filter(q=>q.status==='done').length;
+const today=new Date().toDateString();
+document.getElementById('s-acc').textContent=S.accounts.length;
+document.getElementById('s-q').textContent=S.queue.filter(q=>q.status==='scheduled'||q.status==='pending').length;
+document.getElementById('s-today').textContent=S.queue.filter(q=>q.status==='done'&&new Date(q.createdAt).toDateString()===today).length;
+document.getElementById('s-total').textContent=S.queue.filter(q=>q.status==='done').length;
 }
 function clearData(){if(!confirm('Apagar TODOS os dados?'))return;S={accounts:[],queue:[],cfg:{matrizId:null,rep:false,sto:false,stk:false},editId:null};save();renderAll();toast('Dados apagados.','info');}
 
-// ─── INSTAGRAM OAUTH (via Netlify backend) ───────────────────────────────────
-const IG_APP_ID = typeof __IG_APP_ID__ !== 'undefined' ? __IG_APP_ID__ : '';
+// ─── INSTAGRAM OAUTH ─────────────────────────────────────────────────────────
+function handleOAuthReturn(){
+const params = new URLSearchParams(window.location.search);
+const igError = params.get('ig_error');
+const igToken = params.get('ig_token');
+const igId = params.get('ig_id');
+const igUser = params.get('ig_username');
+const igName = params.get('ig_name');
 
-function startIgOAuth(){
-  // App ID comes from Netlify env var injected into the page
-  const appId = window.__IG_APP_ID__;
-  if(!appId || appId === 'VITE_META_IG_APP_ID'){
-    toast('App ID não configurado nas variáveis do Netlify.','error');
-    return;
-  }
-  const redirectUri = encodeURIComponent(window.location.origin + '/api/auth-callback-ig');
-  const scope = 'instagram_business_basic,instagram_business_content_publish';
-  const state = Math.random().toString(36).slice(2);
-  sessionStorage.setItem('ig_oauth_state', state);
-  const url = `https://www.instagram.com/oauth/authorize?client_id=${appId}&redirect_uri=${redirectUri}&scope=${scope}&response_type=code&state=${state}`;
-  window.location.href = url;
+if(igError){
+toast('Erro ao conectar: ' + decodeURIComponent(igError), 'error');
+history.replaceState({}, '', window.location.pathname);
+return;
 }
 
-function handleOAuthReturn(){
-  const params = new URLSearchParams(window.location.search);
-  const igError = params.get('ig_error');
-  const igToken = params.get('ig_token');
-  const igId    = params.get('ig_id');
-  const igUser  = params.get('ig_username');
-  const igName  = params.get('ig_name');
-
-  if(igError){
-    toast('Erro ao conectar: ' + decodeURIComponent(igError), 'error');
-    history.replaceState({}, '', window.location.pathname);
-    return;
-  }
-
-  if(igToken && igId){
-    history.replaceState({}, '', window.location.pathname);
-    // Show confirm modal
-    document.getElementById('oc-name').value = igName || igUser || '';
-    document.getElementById('oc-user').value = igUser || '';
-    document.getElementById('oc-id').value   = igId;
-    // Store token temporarily
-    sessionStorage.setItem('_ig_pending_token', igToken);
-    sessionStorage.setItem('_ig_pending_id', igId);
-    document.getElementById('modal-oauth-confirm').classList.add('open');
-    nav('accounts');
-  }
+if(igToken && igId){
+history.replaceState({}, '', window.location.pathname);
+document.getElementById('oc-name').value = igName || igUser || '';
+document.getElementById('oc-user').value = igUser || '';
+document.getElementById('oc-id').value = igId;
+sessionStorage.setItem('_ig_pending_token', igToken);
+sessionStorage.setItem('_ig_pending_id', igId);
+document.getElementById('modal-oauth-confirm').classList.add('open');
+nav('accounts');
+}
 }
 
 function saveOAuthConfirm(){
-  const name  = document.getElementById('oc-name').value.trim();
-  const user  = document.getElementById('oc-user').value.trim();
-  const igId  = document.getElementById('oc-id').value.trim();
-  const token = sessionStorage.getItem('_ig_pending_token') || '';
-  if(!name){ toast('Informe o nome.','error'); return; }
-  if(S.accounts.length >= 25){ toast('Limite de 25 contas.','error'); return; }
-  const exists = S.accounts.find(a => a.username === user);
-  if(exists){ exists.token=token; exists.igId=igId; save(); renderAll(); }
-  else { S.accounts.push({id:uid(),name,username:user,token,igId,loginType:'oauth'}); save(); renderAll(); }
-  sessionStorage.removeItem('_ig_pending_token');
-  sessionStorage.removeItem('_ig_pending_id');
-  document.getElementById('modal-oauth-confirm').classList.remove('open');
-  toast(`✅ @${user} conectada com sucesso!`,'success');
+const name = document.getElementById('oc-name').value.trim();
+const user = document.getElementById('oc-user').value.trim();
+const igId = document.getElementById('oc-id').value.trim();
+const token = sessionStorage.getItem('_ig_pending_token') || '';
+if(!name){ toast('Informe o nome.','error'); return; }
+if(S.accounts.length >= 25){ toast('Limite de 25 contas.','error'); return; }
+const exists = S.accounts.find(a => a.username === user);
+if(exists){ exists.token=token; exists.igId=igId; save(); renderAll(); }
+else { S.accounts.push({id:uid(),name,username:user,token,igId,loginType:'oauth'}); save(); renderAll(); }
+sessionStorage.removeItem('_ig_pending_token');
+sessionStorage.removeItem('_ig_pending_id');
+document.getElementById('modal-oauth-confirm').classList.remove('open');
+toast(`✅ @${user} conectada com sucesso!`,'success');
 }
 
 // ─── CONFIG APP ──────────────────────────────────────────────────────────────
 function openIgCfg(){
-  document.getElementById('igcfg-appid').value  = S.igCfg?.appId  || '';
-  document.getElementById('igcfg-secret').value = S.igCfg?.secret || '';
-  document.getElementById('igcfg-redirect').value = window.location.origin + '/api/auth-callback-ig';
-  document.getElementById('modal-igcfg').classList.add('open');
+document.getElementById('igcfg-appid').value = S.igCfg?.appId || '';
+document.getElementById('igcfg-secret').value = S.igCfg?.secret || '';
+document.getElementById('igcfg-redirect').value = window.location.origin + '/api/auth-callback-ig';
+document.getElementById('modal-igcfg').classList.add('open');
 }
 
 function saveIgCfg(){
-  const appId  = document.getElementById('igcfg-appid').value.trim();
-  const secret = document.getElementById('igcfg-secret').value.trim();
-  if(!appId || !secret){ toast('Preencha App ID e App Secret.','error'); return; }
-  S.igCfg = {appId, secret};
-  save();
-  document.getElementById('modal-igcfg').classList.remove('open');
-  toast('✅ Configuração salva!','success');
+const appId = document.getElementById('igcfg-appid').value.trim();
+const secret = document.getElementById('igcfg-secret').value.trim();
+if(!appId || !secret){ toast('Preencha App ID e App Secret.','error'); return; }
+S.igCfg = {appId, secret};
+save();
+document.getElementById('modal-igcfg').classList.remove('open');
+toast('✅ Configuração salva!','success');
 }
 
 function copyIgRedirect(){
-  const v = document.getElementById('igcfg-redirect').value;
-  navigator.clipboard.writeText(v).then(()=>toast('URI copiada!','success')).catch(()=>{
-    document.getElementById('igcfg-redirect').select();
-    document.execCommand('copy');
-    toast('URI copiada!','success');
-  });
+const v = document.getElementById('igcfg-redirect').value;
+navigator.clipboard.writeText(v).then(()=>toast('URI copiada!','success')).catch(()=>{
+document.getElementById('igcfg-redirect').select();
+document.execCommand('copy');
+toast('URI copiada!','success');
+});
 }
 
-// Run on page load
 handleOAuthReturn();
 
 function closeM(){document.getElementById('modal-acc').classList.remove('open');}
 document.getElementById('modal-acc').addEventListener('click',e=>{if(e.target===document.getElementById('modal-acc'))closeM();});
 
 function toast(msg,type='info'){
-  const el=document.createElement('div');el.className=`toast t${type[0]}`;el.textContent=msg;
-  document.getElementById('toast-c').appendChild(el);setTimeout(()=>el.remove(),4000);
+const el=document.createElement('div');el.className=`toast t${type[0]}`;el.textContent=msg;
+document.getElementById('toast-c').appendChild(el);setTimeout(()=>el.remove(),4000);
 }
 
 // ─── LOOP A ───────────────────────────────────────────────────────────────────
 let loopState={running:false,todayCount:0,todayCountPerAcc:{},todayDate:null,urlIndexPerAcc:{},timer:null,nextAt:null};
 
 function loopLog(msg,type='info'){
-  const el=document.getElementById('loop-log');
-  document.getElementById('loop-log-empty').style.display='none';
-  const colors={info:'#9090aa',success:'#4ade80',error:'#f87171',warn:'#fbbf24'};
-  const d=document.createElement('div');
-  d.innerHTML=`<span style="color:#44445a">[${new Date().toLocaleTimeString('pt-BR')}]</span> <span style="color:${colors[type]||colors.info}">${esc(msg)}</span>`;
-  el.appendChild(d);el.scrollTop=el.scrollHeight;
+const el=document.getElementById('loop-log');
+document.getElementById('loop-log-empty').style.display='none';
+const colors={info:'#9090aa',success:'#4ade80',error:'#f87171',warn:'#fbbf24'};
+const d=document.createElement('div');
+d.innerHTML=`<span style="color:#44445a">[${new Date().toLocaleTimeString('pt-BR')}]</span> <span style="color:${colors[type]||colors.info}">${esc(msg)}</span>`;
+el.appendChild(d);el.scrollTop=el.scrollHeight;
 }
 function loopGetUrls(){return document.getElementById('loop-urls').value.split('\n').map(u=>u.trim()).filter(u=>u.startsWith('http'));}
 function loopSelAll(){document.querySelectorAll('#loop-acc-cl input[type=checkbox]').forEach(cb=>{cb.checked=true;cb.closest('.ci').classList.add('sel');});}
 function loopSelNone(){document.querySelectorAll('#loop-acc-cl input[type=checkbox]').forEach(cb=>{cb.checked=false;cb.closest('.ci').classList.remove('sel');});}
 function loopGetSelected(){return S.accounts.filter(a=>document.getElementById('lchk-'+a.id)?.checked);}
 function renderLoopAccCL(){
-  const el=document.getElementById('loop-acc-cl');
-  if(!S.accounts.length){el.innerHTML='<p style="color:#6b6b8a;font-size:13px">Nenhuma conta.</p>';return;}
-  el.innerHTML=S.accounts.map(a=>`
-    <label class="ci" id="lci-${a.id}">
-      <input type="checkbox" id="lchk-${a.id}" onchange="this.closest('.ci').classList.toggle('sel',this.checked)">
-      <div class="av" style="width:30px;height:30px;font-size:11px">${ini(a.name)}</div>
-      <div><div style="font-size:13px;font-weight:500">${esc(a.name)}</div><div style="font-size:11px;color:#6b6b8a">@${esc(a.username)}</div></div>
-    </label>`).join('');
+const el=document.getElementById('loop-acc-cl');
+if(!S.accounts.length){el.innerHTML='<p style="color:#6b6b8a;font-size:13px">Nenhuma conta.</p>';return;}
+el.innerHTML=S.accounts.map(a=>`
+<label class="ci" id="lci-${a.id}">
+<input type="checkbox" id="lchk-${a.id}" onchange="this.closest('.ci').classList.toggle('sel',this.checked)">
+<div class="av" style="width:30px;height:30px;font-size:11px">${ini(a.name)}</div>
+<div><div style="font-size:13px;font-weight:500">${esc(a.name)}</div><div style="font-size:11px;color:#6b6b8a">@${esc(a.username)}</div></div>
+</label>`).join('');
 }
 function loopUpdateUI(){
-  const today=new Date().toDateString();
-  if(loopState.todayDate!==today){loopState.todayCount=0;loopState.todayCountPerAcc={};loopState.todayDate=today;}
-  const limit=parseInt(document.getElementById('loop-daily-limit').value)||50;
-  const accs=loopGetSelected();
-  const totalMeta=limit*Math.max(accs.length,1);
-  document.getElementById('loop-count-today').textContent=loopState.todayCount;
-  document.getElementById('loop-prog-lbl').textContent=`${loopState.todayCount} / ${totalMeta}`;
-  document.getElementById('loop-prog-f').style.width=Math.min(100,Math.round((loopState.todayCount/totalMeta)*100))+'%';
-  const dot=document.getElementById('loop-dot'),stxt=document.getElementById('loop-status-txt'),ntxt=document.getElementById('loop-next-txt');
-  if(loopState.running){
-    dot.style.background='#34d399';dot.style.boxShadow='0 0 6px #34d399';stxt.textContent='🔁 Loop em execução';
-    if(loopState.nextAt){const diff=Math.max(0,Math.round((loopState.nextAt-Date.now())/1000));ntxt.textContent=`Próximo lote em ${Math.floor(diff/60)}m ${diff%60}s`;}
-  }else{dot.style.background='#6b6b8a';dot.style.boxShadow='none';stxt.textContent='Loop pausado';ntxt.textContent='—';}
-  document.getElementById('loop-start-btn').disabled=loopState.running;
-  document.getElementById('loop-stop-btn').disabled=!loopState.running;
+const today=new Date().toDateString();
+if(loopState.todayDate!==today){loopState.todayCount=0;loopState.todayCountPerAcc={};loopState.todayDate=today;}
+const limit=parseInt(document.getElementById('loop-daily-limit').value)||50;
+const accs=loopGetSelected();
+const totalMeta=limit*Math.max(accs.length,1);
+document.getElementById('loop-count-today').textContent=loopState.todayCount;
+document.getElementById('loop-prog-lbl').textContent=`${loopState.todayCount} / ${totalMeta}`;
+document.getElementById('loop-prog-f').style.width=Math.min(100,Math.round((loopState.todayCount/totalMeta)*100))+'%';
+const dot=document.getElementById('loop-dot'),stxt=document.getElementById('loop-status-txt'),ntxt=document.getElementById('loop-next-txt');
+if(loopState.running){
+dot.style.background='#34d399';dot.style.boxShadow='0 0 6px #34d399';stxt.textContent='🔁 Loop em execução';
+if(loopState.nextAt){const diff=Math.max(0,Math.round((loopState.nextAt-Date.now())/1000));ntxt.textContent=`Próximo lote em ${Math.floor(diff/60)}m ${diff%60}s`;}
+}else{dot.style.background='#6b6b8a';dot.style.boxShadow='none';stxt.textContent='Loop pausado';ntxt.textContent='—';}
+document.getElementById('loop-start-btn').disabled=loopState.running;
+document.getElementById('loop-stop-btn').disabled=!loopState.running;
 }
 async function loopRunBatch(){
-  if(!loopState.running)return;
-  const today=new Date().toDateString();
-  if(loopState.todayDate!==today){loopState.todayCount=0;loopState.todayCountPerAcc={};loopState.todayDate=today;loopState.urlIndexPerAcc={};}
-  const limit=parseInt(document.getElementById('loop-daily-limit').value)||50;
-  const perHour=parseInt(document.getElementById('loop-per-hour').value)||4;
-  const postType=document.getElementById('loop-type').value;
-  const capLines=document.getElementById('loop-cap').value.split('\n').map(l=>l.trim()).filter(Boolean);
-  const pickCap=()=>capLines.length?capLines[Math.floor(Math.random()*capLines.length)]:'';
-  const staggerMode=document.getElementById('loop-stagger-mode').value;
-  const staggerDelay=i=>{
-    if(staggerMode==='fixed')return 15000;
-    if(staggerMode==='random')return(Math.floor(Math.random()*10)+8)*60000;
-    return[10,12,15,18,22,26,30][Math.min(i,[10,12,15,18,22,26,30].length-1)]*60000;
-  };
-  const accs=loopGetSelected(),urls=loopGetUrls();
-  if(!accs.length||!urls.length){loopStop();return;}
-  const accsActive=accs.filter(a=>(loopState.todayCountPerAcc[a.id]||0)<limit);
-  if(!accsActive.length){loopLog(`✅ Limite diário atingido.`,'success');loopStop();return;}
-  loopLog(`📦 Lote: ${perHour} post(s) × ${accsActive.length} conta(s)`,`info`);
-  async function publishForAcc(acc){
-    const countStart=loopState.todayCountPerAcc[acc.id]||0;
-    const toPost=Math.min(perHour,limit-countStart);
-    for(let i=0;i<toPost;i++){
-      if(!loopState.running)break;
-      if(i>0){
-        const delay=staggerDelay(i);
-        loopLog(`⏳ @${acc.username} · aguardando ${Math.round(delay/60000)}min...`,'info');
-        loopState.nextAt=Date.now()+delay;loopUpdateUI();
-        await new Promise(r=>setTimeout(r,delay));
-        if(!loopState.running)break;
-      }
-      if(loopState.urlIndexPerAcc[acc.id]===undefined)loopState.urlIndexPerAcc[acc.id]=0;
-      const url=urls[loopState.urlIndexPerAcc[acc.id]%urls.length];
-      loopState.urlIndexPerAcc[acc.id]++;
-      const cap=pickCap();
-      const entry={id:uid(),accId:acc.id,accName:acc.name,accUser:acc.username,type:postType,url,cap,rCover:'',schedAt:null,status:'pending',createdAt:Date.now(),err:null};
-      S.queue.push(entry);save();
-      loopLog(`🚀 @${acc.username} · post ${(loopState.todayCountPerAcc[acc.id]||0)+1}/${limit}`,'info');
-      updStatus(entry.id,'publishing');
-      try{
-        await pubOne(entry);updStatus(entry.id,'done');
-        loopState.todayCountPerAcc[acc.id]=(loopState.todayCountPerAcc[acc.id]||0)+1;
-        loopState.todayCount++;
-        loopLog(`✅ @${acc.username}: ${loopState.todayCountPerAcc[acc.id]}/${limit}`,'success');
-      }catch(err){updStatus(entry.id,'error',err.message);loopLog(`❌ @${acc.username}: ${err.message}`,'error');}
-      loopUpdateUI();renderStats();
-    }
-  }
-  await Promise.all(accsActive.map(acc=>publishForAcc(acc)));
-  if(!loopState.running)return;
-  const still=accs.filter(a=>(loopState.todayCountPerAcc[a.id]||0)<limit);
-  if(!still.length){loopLog(`🎯 Todas as contas atingiram ${limit} posts!`,'success');loopStop();return;}
-  const intervalMs=60*60*1000;
-  loopState.nextAt=Date.now()+intervalMs;
-  loopLog(`⏰ Próximo lote em 1h · ${still.length} conta(s) ativas`,'info');
-  loopState.timer=setTimeout(()=>loopRunBatch(),intervalMs);
-  const ticker=setInterval(()=>{if(!loopState.running){clearInterval(ticker);return;}loopUpdateUI();},5000);
+if(!loopState.running)return;
+const today=new Date().toDateString();
+if(loopState.todayDate!==today){loopState.todayCount=0;loopState.todayCountPerAcc={};loopState.todayDate=today;loopState.urlIndexPerAcc={};}
+const limit=parseInt(document.getElementById('loop-daily-limit').value)||50;
+const perHour=parseInt(document.getElementById('loop-per-hour').value)||4;
+const postType=document.getElementById('loop-type').value;
+const capLines=document.getElementById('loop-cap').value.split('\n').map(l=>l.trim()).filter(Boolean);
+const pickCap=()=>capLines.length?capLines[Math.floor(Math.random()*capLines.length)]:'';
+const staggerMode=document.getElementById('loop-stagger-mode').value;
+const staggerDelay=i=>{
+if(staggerMode==='fixed')return 15000;
+if(staggerMode==='random')return(Math.floor(Math.random()*10)+8)*60000;
+return[10,12,15,18,22,26,30][Math.min(i,[10,12,15,18,22,26,30].length-1)]*60000;
+};
+const accs=loopGetSelected(),urls=loopGetUrls();
+if(!accs.length||!urls.length){loopStop();return;}
+const accsActive=accs.filter(a=>(loopState.todayCountPerAcc[a.id]||0)<limit);
+if(!accsActive.length){loopLog(`✅ Limite diário atingido.`,'success');loopStop();return;}
+loopLog(`📦 Lote: ${perHour} post(s) × ${accsActive.length} conta(s)`,`info`);
+async function publishForAcc(acc){
+const countStart=loopState.todayCountPerAcc[acc.id]||0;
+const toPost=Math.min(perHour,limit-countStart);
+for(let i=0;i<toPost;i++){
+if(!loopState.running)break;
+if(i>0){
+const delay=staggerDelay(i);
+loopLog(`⏳ @${acc.username} · aguardando ${Math.round(delay/60000)}min...`,'info');
+loopState.nextAt=Date.now()+delay;loopUpdateUI();
+await new Promise(r=>setTimeout(r,delay));
+if(!loopState.running)break;
+}
+if(loopState.urlIndexPerAcc[acc.id]===undefined)loopState.urlIndexPerAcc[acc.id]=0;
+const url=urls[loopState.urlIndexPerAcc[acc.id]%urls.length];
+loopState.urlIndexPerAcc[acc.id]++;
+const cap=pickCap();
+const entry={id:uid(),accId:acc.id,accName:acc.name,accUser:acc.username,type:postType,url,cap,rCover:'',schedAt:null,status:'pending',createdAt:Date.now(),err:null};
+S.queue.push(entry);save();
+loopLog(`🚀 @${acc.username} · post ${(loopState.todayCountPerAcc[acc.id]||0)+1}/${limit}`,'info');
+updStatus(entry.id,'publishing');
+try{
+await pubOne(entry);updStatus(entry.id,'done');
+loopState.todayCountPerAcc[acc.id]=(loopState.todayCountPerAcc[acc.id]||0)+1;
+loopState.todayCount++;
+loopLog(`✅ @${acc.username}: ${loopState.todayCountPerAcc[acc.id]}/${limit}`,'success');
+}catch(err){updStatus(entry.id,'error',err.message);loopLog(`❌ @${acc.username}: ${err.message}`,'error');}
+loopUpdateUI();renderStats();
+}
+}
+await Promise.all(accsActive.map(acc=>publishForAcc(acc)));
+if(!loopState.running)return;
+const still=accs.filter(a=>(loopState.todayCountPerAcc[a.id]||0)<limit);
+if(!still.length){loopLog(`🎯 Todas as contas atingiram ${limit} posts!`,'success');loopStop();return;}
+const intervalMs=60*60*1000;
+loopState.nextAt=Date.now()+intervalMs;
+loopLog(`⏰ Próximo lote em 1h · ${still.length} conta(s) ativas`,'info');
+loopState.timer=setTimeout(()=>loopRunBatch(),intervalMs);
+const ticker=setInterval(()=>{if(!loopState.running){clearInterval(ticker);return;}loopUpdateUI();},5000);
 }
 function loopStart(){
-  const urls=loopGetUrls(),accs=loopGetSelected();
-  if(!urls.length){toast('Adicione ao menos uma URL.','error');return;}
-  if(!accs.length){toast('Selecione ao menos uma conta.','error');return;}
-  loopState.running=true;loopState.todayDate=new Date().toDateString();
-  loopState.todayCountPerAcc={};loopState.urlIndexPerAcc={};
-  const limit=parseInt(document.getElementById('loop-daily-limit').value)||50;
-  const today=new Date().toDateString();
-  accs.forEach(a=>{loopState.todayCountPerAcc[a.id]=S.queue.filter(q=>q.status==='done'&&q.accId===a.id&&new Date(q.createdAt).toDateString()===today).length;});
-  loopState.todayCount=accs.reduce((s,a)=>s+(loopState.todayCountPerAcc[a.id]||0),0);
-  if(accs.every(a=>(loopState.todayCountPerAcc[a.id]||0)>=limit)){toast(`Todas as contas já atingiram ${limit} posts hoje.`,'error');loopState.running=false;return;}
-  loopLog('▶ Loop A iniciado!','success');loopUpdateUI();loopRunBatch();
+const urls=loopGetUrls(),accs=loopGetSelected();
+if(!urls.length){toast('Adicione ao menos uma URL.','error');return;}
+if(!accs.length){toast('Selecione ao menos uma conta.','error');return;}
+loopState.running=true;loopState.todayDate=new Date().toDateString();
+loopState.todayCountPerAcc={};loopState.urlIndexPerAcc={};
+const limit=parseInt(document.getElementById('loop-daily-limit').value)||50;
+const today=new Date().toDateString();
+accs.forEach(a=>{loopState.todayCountPerAcc[a.id]=S.queue.filter(q=>q.status==='done'&&q.accId===a.id&&new Date(q.createdAt).toDateString()===today).length;});
+loopState.todayCount=accs.reduce((s,a)=>s+(loopState.todayCountPerAcc[a.id]||0),0);
+if(accs.every(a=>(loopState.todayCountPerAcc[a.id]||0)>=limit)){toast(`Todas as contas já atingiram ${limit} posts hoje.`,'error');loopState.running=false;return;}
+loopLog('▶ Loop A iniciado!','success');loopUpdateUI();loopRunBatch();
 }
 function loopStop(){
-  loopState.running=false;if(loopState.timer){clearTimeout(loopState.timer);loopState.timer=null;}loopState.nextAt=null;
-  loopLog('⏹ Loop A parado.','warn');loopUpdateUI();
+loopState.running=false;if(loopState.timer){clearTimeout(loopState.timer);loopState.timer=null;}loopState.nextAt=null;
+loopLog('⏹ Loop A parado.','warn');loopUpdateUI();
 }
 
-// ─── LOOP B (AQUECIMENTO) — PARALELO / URL PÚBLICA ───────────────────────────
-/*
-  LÓGICA CORRIGIDA:
-  - 1 post por conta por ciclo (1x/hora)
-  - Todas as contas postam em PARALELO (Promise.all), sem delay entre elas
-  - Usa pubOne() com entry padronizado (url, type, cap, accId)
-  - URL pública de vídeo, idêntico ao Loop A
-  - Limite: 10 posts/dia por conta
-  - Entre ciclos: aguarda 1 hora exata
-*/
+// ─── LOOP B (AQUECIMENTO) ─────────────────────────────────────────────────────
 let loopbState={running:false,timer:null,nextAt:null,todayCount:0,todayCountPerAcc:{},todayDate:null,urlIndexPerAcc:{},ticker:null};
 
 function loopbLog(msg,type='info'){
-  const el=document.getElementById('loopb-log');
-  document.getElementById('loopb-log-empty').style.display='none';
-  const colors={success:'#34d399',error:'#f87171',warn:'#fbbf24',info:'#9090aa'};
-  const d=document.createElement('div');
-  d.style.color=colors[type]||'#9090aa';
-  d.textContent=`[${new Date().toLocaleTimeString('pt-BR')}] ${msg}`;
-  el.appendChild(d);el.scrollTop=el.scrollHeight;
+const el=document.getElementById('loopb-log');
+document.getElementById('loopb-log-empty').style.display='none';
+const colors={success:'#34d399',error:'#f87171',warn:'#fbbf24',info:'#9090aa'};
+const d=document.createElement('div');
+d.style.color=colors[type]||'#9090aa';
+d.textContent=`[${new Date().toLocaleTimeString('pt-BR')}] ${msg}`;
+el.appendChild(d);el.scrollTop=el.scrollHeight;
 }
 function loopbGetUrls(){return document.getElementById('loopb-urls').value.split('\n').map(s=>s.trim()).filter(s=>s.startsWith('http'));}
 function loopbGetSelected(){return S.accounts.filter(a=>document.getElementById('loopb-chk-'+a.id)?.checked);}
@@ -1064,186 +1029,145 @@ function loopbSelAll(){S.accounts.forEach(a=>{const c=document.getElementById('l
 function loopbSelNone(){S.accounts.forEach(a=>{const c=document.getElementById('loopb-chk-'+a.id);if(c){c.checked=false;c.closest('.ci').classList.remove('sel');}});}
 
 function renderLoopbAccCL(){
-  const cl=document.getElementById('loopb-acc-cl');
-  if(!cl)return;
-  if(!S.accounts.length){cl.innerHTML='<p style="font-size:12px;color:#6b6b8a">Nenhuma conta cadastrada.</p>';return;}
-  cl.innerHTML=S.accounts.map(a=>`
-    <label class="ci">
-      <input type="checkbox" id="loopb-chk-${a.id}" checked onchange="this.closest('.ci').classList.toggle('sel',this.checked)">
-      <div class="av" style="width:28px;height:28px;font-size:10px">${ini(a.name)}</div>
-      <div style="flex:1;min-width:0">
-        <div style="font-size:12px;font-weight:600">${esc(a.name)}</div>
-        <div style="font-size:10px;color:#6b6b8a">@${esc(a.username)}</div>
-      </div>
-    </label>`).join('');
+const cl=document.getElementById('loopb-acc-cl');
+if(!cl)return;
+if(!S.accounts.length){cl.innerHTML='<p style="font-size:12px;color:#6b6b8a">Nenhuma conta cadastrada.</p>';return;}
+cl.innerHTML=S.accounts.map(a=>`
+<label class="ci">
+<input type="checkbox" id="loopb-chk-${a.id}" checked onchange="this.closest('.ci').classList.toggle('sel',this.checked)">
+<div class="av" style="width:28px;height:28px;font-size:10px">${ini(a.name)}</div>
+<div style="flex:1;min-width:0">
+<div style="font-size:12px;font-weight:600">${esc(a.name)}</div>
+<div style="font-size:10px;color:#6b6b8a">@${esc(a.username)}</div>
+</div>
+</label>`).join('');
 }
 
 function loopbUpdateUI(){
-  const today=new Date().toDateString();
-  if(loopbState.todayDate!==today){loopbState.todayCount=0;loopbState.todayCountPerAcc={};loopbState.todayDate=today;}
-  const accs=loopbGetSelected();
-  const totalMeta=Math.max(accs.length,1)*10;
-  const pct=Math.min(100,Math.round((loopbState.todayCount/totalMeta)*100));
-  document.getElementById('loopb-count-today').textContent=loopbState.todayCount;
-  document.getElementById('loopb-prog-lbl').textContent=`${loopbState.todayCount} / ${totalMeta}`;
-  document.getElementById('loopb-prog-f').style.width=pct+'%';
-  const dot=document.getElementById('loopb-dot');
-  const stxt=document.getElementById('loopb-status-txt');
-  const ntxt=document.getElementById('loopb-next-txt');
-  if(loopbState.running){
-    dot.style.background='#86efac';dot.style.boxShadow='0 0 6px #86efac';
-    stxt.textContent='🌱 Loop B ativo — aquecendo contas';
-    if(loopbState.nextAt){
-      const diff=Math.max(0,Math.round((loopbState.nextAt-Date.now())/1000));
-      ntxt.textContent=`Próximo ciclo em ${Math.floor(diff/60)}m ${diff%60}s`;
-    }
-  }else{
-    dot.style.background='#6b6b8a';dot.style.boxShadow='none';
-    stxt.textContent='Loop B inativo';ntxt.textContent='—';
-  }
-  document.getElementById('loopb-start-btn').disabled=loopbState.running;
-  document.getElementById('loopb-stop-btn').disabled=!loopbState.running;
+const today=new Date().toDateString();
+if(loopbState.todayDate!==today){loopbState.todayCount=0;loopbState.todayCountPerAcc={};loopbState.todayDate=today;}
+const accs=loopbGetSelected();
+const totalMeta=Math.max(accs.length,1)*10;
+const pct=Math.min(100,Math.round((loopbState.todayCount/totalMeta)*100));
+document.getElementById('loopb-count-today').textContent=loopbState.todayCount;
+document.getElementById('loopb-prog-lbl').textContent=`${loopbState.todayCount} / ${totalMeta}`;
+document.getElementById('loopb-prog-f').style.width=pct+'%';
+const dot=document.getElementById('loopb-dot');
+const stxt=document.getElementById('loopb-status-txt');
+const ntxt=document.getElementById('loopb-next-txt');
+if(loopbState.running){
+dot.style.background='#86efac';dot.style.boxShadow='0 0 6px #86efac';
+stxt.textContent='🌱 Loop B ativo — aquecendo contas';
+if(loopbState.nextAt){
+const diff=Math.max(0,Math.round((loopbState.nextAt-Date.now())/1000));
+ntxt.textContent=`Próximo ciclo em ${Math.floor(diff/60)}m ${diff%60}s`;
+}
+}else{
+dot.style.background='#6b6b8a';dot.style.boxShadow='none';
+stxt.textContent='Loop B inativo';ntxt.textContent='—';
+}
+document.getElementById('loopb-start-btn').disabled=loopbState.running;
+document.getElementById('loopb-stop-btn').disabled=!loopbState.running;
 }
 
 async function loopbRunBatch(){
-  if(!loopbState.running)return;
-
-  // Reset diário
-  const today=new Date().toDateString();
-  if(loopbState.todayDate!==today){
-    loopbState.todayCount=0;loopbState.todayCountPerAcc={};
-    loopbState.todayDate=today;loopbState.urlIndexPerAcc={};
-  }
-
-  const urls=loopbGetUrls();
-  const accs=loopbGetSelected();
-  const mediaType=document.getElementById('loopb-type').value;
-  const caps=document.getElementById('loopb-cap').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  const pickCap=()=>caps.length?caps[Math.floor(Math.random()*caps.length)]:'';
-
-  if(!accs.length||!urls.length){loopbStop();return;}
-
-  // Filtra contas que ainda não atingiram 10 posts
-  const accsActive=accs.filter(a=>(loopbState.todayCountPerAcc[a.id]||0)<10);
-  if(!accsActive.length){
-    loopbLog('🎯 Todas as contas atingiram 10 posts hoje! Loop B encerrado.','success');
-    loopbStop();return;
-  }
-
-  loopbLog(`--- Ciclo de aquecimento: ${accsActive.length} conta(s) em paralelo ---`,'info');
-
-  // Publica 1 post em cada conta SIMULTANEAMENTE
-  const results=await Promise.allSettled(accsActive.map(async acc=>{
-    if(!loopbState.running)return;
-
-    // Pega próxima URL (round-robin por conta)
-    if(loopbState.urlIndexPerAcc[acc.id]===undefined)loopbState.urlIndexPerAcc[acc.id]=0;
-    const url=urls[loopbState.urlIndexPerAcc[acc.id]%urls.length];
-    loopbState.urlIndexPerAcc[acc.id]++;
-    const cap=pickCap();
-
-    // Cria entry padronizado — igual ao Loop A
-    const entry={
-      id:uid(),
-      accId:acc.id,
-      accName:acc.name,
-      accUser:acc.username,
-      type:mediaType,   // REELS / FEED / STORIES
-      url,              // URL pública do vídeo
-      cap,
-      rCover:'',
-      schedAt:null,
-      status:'pending',
-      createdAt:Date.now(),
-      err:null
-    };
-    S.queue.push(entry);save();
-
-    loopbLog(`📤 @${acc.username} · post ${(loopbState.todayCountPerAcc[acc.id]||0)+1}/10 · ${url.slice(0,50)}...`,'info');
-    updStatus(entry.id,'publishing');
-
-    try{
-      await pubOne(entry);  // usa pubOne padrão — sem adaptação
-      updStatus(entry.id,'done');
-      loopbState.todayCountPerAcc[acc.id]=(loopbState.todayCountPerAcc[acc.id]||0)+1;
-      loopbState.todayCount++;
-      loopbLog(`✅ @${acc.username}: ${loopbState.todayCountPerAcc[acc.id]}/10`,'success');
-    }catch(err){
-      updStatus(entry.id,'error',err.message);
-      loopbLog(`❌ @${acc.username}: ${err.message}`,'error');
-    }
-  }));
-
-  loopbUpdateUI();renderStats();
-
-  if(!loopbState.running)return;
-
-  // Verifica se ainda há contas ativas
-  const still=accs.filter(a=>(loopbState.todayCountPerAcc[a.id]||0)<10);
-  if(!still.length){
-    loopbLog('🎯 Todas as contas atingiram 10 posts hoje! Loop B encerrado.','success');
-    loopbStop();return;
-  }
-
-  // Agenda próximo ciclo em 1 hora
-  const intervalMs=60*60*1000;
-  loopbState.nextAt=Date.now()+intervalMs;
-  loopbLog(`⏰ Próximo ciclo em 1h · ${still.length} conta(s) ainda ativas`,'info');
-  loopbState.timer=setTimeout(()=>loopbRunBatch(),intervalMs);
-
-  // Ticker para atualizar o contador regressivo
-  if(loopbState.ticker)clearInterval(loopbState.ticker);
-  loopbState.ticker=setInterval(()=>{
-    if(!loopbState.running){clearInterval(loopbState.ticker);return;}
-    loopbUpdateUI();
-  },5000);
+if(!loopbState.running)return;
+const today=new Date().toDateString();
+if(loopbState.todayDate!==today){
+loopbState.todayCount=0;loopbState.todayCountPerAcc={};
+loopbState.todayDate=today;loopbState.urlIndexPerAcc={};
+}
+const urls=loopbGetUrls();
+const accs=loopbGetSelected();
+const mediaType=document.getElementById('loopb-type').value;
+const caps=document.getElementById('loopb-cap').value.split('\n').map(s=>s.trim()).filter(Boolean);
+const pickCap=()=>caps.length?caps[Math.floor(Math.random()*caps.length)]:'';
+if(!accs.length||!urls.length){loopbStop();return;}
+const accsActive=accs.filter(a=>(loopbState.todayCountPerAcc[a.id]||0)<10);
+if(!accsActive.length){
+loopbLog('🎯 Todas as contas atingiram 10 posts hoje! Loop B encerrado.','success');
+loopbStop();return;
+}
+loopbLog(`--- Ciclo de aquecimento: ${accsActive.length} conta(s) em paralelo ---`,'info');
+await Promise.allSettled(accsActive.map(async acc=>{
+if(!loopbState.running)return;
+if(loopbState.urlIndexPerAcc[acc.id]===undefined)loopbState.urlIndexPerAcc[acc.id]=0;
+const url=urls[loopbState.urlIndexPerAcc[acc.id]%urls.length];
+loopbState.urlIndexPerAcc[acc.id]++;
+const cap=pickCap();
+const entry={id:uid(),accId:acc.id,accName:acc.name,accUser:acc.username,type:mediaType,url,cap,rCover:'',schedAt:null,status:'pending',createdAt:Date.now(),err:null};
+S.queue.push(entry);save();
+loopbLog(`📤 @${acc.username} · post ${(loopbState.todayCountPerAcc[acc.id]||0)+1}/10 · ${url.slice(0,50)}...`,'info');
+updStatus(entry.id,'publishing');
+try{
+await pubOne(entry);
+updStatus(entry.id,'done');
+loopbState.todayCountPerAcc[acc.id]=(loopbState.todayCountPerAcc[acc.id]||0)+1;
+loopbState.todayCount++;
+loopbLog(`✅ @${acc.username}: ${loopbState.todayCountPerAcc[acc.id]}/10`,'success');
+}catch(err){
+updStatus(entry.id,'error',err.message);
+loopbLog(`❌ @${acc.username}: ${err.message}`,'error');
+}
+}));
+loopbUpdateUI();renderStats();
+if(!loopbState.running)return;
+const still=accs.filter(a=>(loopbState.todayCountPerAcc[a.id]||0)<10);
+if(!still.length){
+loopbLog('🎯 Todas as contas atingiram 10 posts hoje! Loop B encerrado.','success');
+loopbStop();return;
+}
+const intervalMs=60*60*1000;
+loopbState.nextAt=Date.now()+intervalMs;
+loopbLog(`⏰ Próximo ciclo em 1h · ${still.length} conta(s) ainda ativas`,'info');
+loopbState.timer=setTimeout(()=>loopbRunBatch(),intervalMs);
+if(loopbState.ticker)clearInterval(loopbState.ticker);
+loopbState.ticker=setInterval(()=>{
+if(!loopbState.running){clearInterval(loopbState.ticker);return;}
+loopbUpdateUI();
+},5000);
 }
 
 function loopbStart(){
-  const urls=loopbGetUrls();
-  const accs=loopbGetSelected();
-  if(!urls.length){toast('Adicione ao menos uma URL de vídeo.','error');return;}
-  if(!accs.length){toast('Selecione ao menos uma conta.','error');return;}
-
-  loopbState.running=true;
-  loopbState.todayDate=new Date().toDateString();
-  loopbState.todayCountPerAcc={};
-  loopbState.urlIndexPerAcc={};
-
-  // Recarrega contagem do dia
-  const today=new Date().toDateString();
-  accs.forEach(a=>{
-    loopbState.todayCountPerAcc[a.id]=S.queue.filter(q=>q.status==='done'&&q.accId===a.id&&new Date(q.createdAt).toDateString()===today).length;
-  });
-  loopbState.todayCount=accs.reduce((s,a)=>s+(loopbState.todayCountPerAcc[a.id]||0),0);
-
-  if(accs.every(a=>(loopbState.todayCountPerAcc[a.id]||0)>=10)){
-    toast('Todas as contas já atingiram 10 posts hoje.','error');
-    loopbState.running=false;return;
-  }
-
-  loopbLog(`▶ Loop B iniciado — ${accs.length} conta(s) | 1 post/hora/conta em paralelo`,'success');
-  loopbUpdateUI();
-  loopbRunBatch();
+const urls=loopbGetUrls();
+const accs=loopbGetSelected();
+if(!urls.length){toast('Adicione ao menos uma URL de vídeo.','error');return;}
+if(!accs.length){toast('Selecione ao menos uma conta.','error');return;}
+loopbState.running=true;
+loopbState.todayDate=new Date().toDateString();
+loopbState.todayCountPerAcc={};
+loopbState.urlIndexPerAcc={};
+const today=new Date().toDateString();
+accs.forEach(a=>{
+loopbState.todayCountPerAcc[a.id]=S.queue.filter(q=>q.status==='done'&&q.accId===a.id&&new Date(q.createdAt).toDateString()===today).length;
+});
+loopbState.todayCount=accs.reduce((s,a)=>s+(loopbState.todayCountPerAcc[a.id]||0),0);
+if(accs.every(a=>(loopbState.todayCountPerAcc[a.id]||0)>=10)){
+toast('Todas as contas já atingiram 10 posts hoje.','error');
+loopbState.running=false;return;
+}
+loopbLog(`▶ Loop B iniciado — ${accs.length} conta(s) | 1 post/hora/conta em paralelo`,'success');
+loopbUpdateUI();
+loopbRunBatch();
 }
 
 function loopbStop(){
-  loopbState.running=false;
-  if(loopbState.timer){clearTimeout(loopbState.timer);loopbState.timer=null;}
-  if(loopbState.ticker){clearInterval(loopbState.ticker);loopbState.ticker=null;}
-  loopbState.nextAt=null;
-  loopbLog('⏹ Loop B parado.','warn');
-  loopbUpdateUI();
+loopbState.running=false;
+if(loopbState.timer){clearTimeout(loopbState.timer);loopbState.timer=null;}
+if(loopbState.ticker){clearInterval(loopbState.ticker);loopbState.ticker=null;}
+loopbState.nextAt=null;
+loopbLog('⏹ Loop B parado.','warn');
+loopbUpdateUI();
 }
 
 // ─── SWITCH ABAS LOOP ─────────────────────────────────────────────────────────
 function switchLoopTab(tab){
-  document.getElementById('loop-tab-a').style.display=tab==='a'?'block':'none';
-  document.getElementById('loop-tab-b').style.display=tab==='b'?'block':'none';
-  document.getElementById('tab-a-btn').className=tab==='a'?'btn bp':'btn bs';
-  document.getElementById('tab-b-btn').className=tab==='b'?'btn bp':'btn bs';
-  if(tab==='b'){renderLoopbAccCL();loopbUpdateUI();}
-  else{renderLoopAccCL();loopUpdateUI();}
+document.getElementById('loop-tab-a').style.display=tab==='a'?'block':'none';
+document.getElementById('loop-tab-b').style.display=tab==='b'?'block':'none';
+document.getElementById('tab-a-btn').className=tab==='a'?'btn bp':'btn bs';
+document.getElementById('tab-b-btn').className=tab==='b'?'btn bp':'btn bs';
+if(tab==='b'){renderLoopbAccCL();loopbUpdateUI();}
+else{renderLoopAccCL();loopUpdateUI();}
 }
 
 // ─── UTILS ────────────────────────────────────────────────────────────────────
